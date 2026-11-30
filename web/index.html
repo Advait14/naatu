@@ -3,134 +3,163 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Naatu · घर पे है</title>
-  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <title>Naatu · घर पे है · Simulation</title>
   <link href="https://fonts.googleapis.com/css2?family=Mukta:wght@400;600;700&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="styles.css">
+  <link rel="stylesheet" href="sim.css">
 </head>
-<body class="tv">
-  <!-- Start overlay: browsers need one user gesture before the mic and speech can start -->
+<body>
+  <!-- Start overlay: one click lets the browser use the mic and speaker -->
   <div id="start" class="start">
     <div class="start-card">
-      <div class="start-avatar" aria-hidden="true"></div>
+      <div id="startFace" class="start-face"></div>
       <h1>Naatu</h1>
       <p class="start-sub">घर पे है</p>
-      <button id="startBtn" class="big-btn">शुरू करें · Start</button>
-      <p class="start-note">Use Chrome. Allow the microphone when asked.</p>
-      <p id="supportWarn" class="warn" hidden>This browser has no speech recognition. Please open Naatu in Google Chrome.</p>
+      <p class="start-desc">A voice assistant that lives in the background of your grandparents' TV and phone.<br>It appears only when they call “Naatu”, then controls the TV, apps and the home.</p>
+      <button id="startBtn" class="big-btn">शुरू करें · Start the simulation</button>
+      <p class="start-note">Use Google Chrome and allow the microphone. No mic? Press D to type.</p>
+      <p id="supportWarn" class="warn" hidden>This browser has no speech recognition. Please use Google Chrome, or press D to type commands.</p>
     </div>
   </div>
 
-  <main id="stage" class="stage" aria-live="polite">
-    <!-- Idle: family photo slideshow -->
-    <section id="idle" class="screen active">
-      <div id="slides" class="slides"></div>
-      <div class="idle-clock">
-        <div id="clockTime" class="clock-time"></div>
-        <div id="clockDate" class="clock-date"></div>
-      </div>
-      <div class="idle-hint">बोलिए <b>“Naatu”</b> · या माइक बटन दबाइए</div>
-    </section>
-
-    <!-- Now playing (song or show) -->
-    <section id="player" class="screen">
-      <div id="playerFrame" class="player-frame"></div>
-      <div class="player-meta">
-        <div id="playerKind" class="player-kind"></div>
-        <div id="playerTitle" class="player-title"></div>
-      </div>
-    </section>
-
-    <!-- Video call (mock) -->
-    <section id="call" class="screen">
-      <div class="call-wrap">
-        <img id="callPhoto" class="call-photo" alt="">
-        <div id="callName" class="call-name"></div>
-        <div class="call-status">वीडियो कॉल लग रहा है…</div>
-        <div class="call-note">(prototype: mock call screen)</div>
-      </div>
-    </section>
-
-    <!-- Photos -->
-    <section id="photos" class="screen">
-      <div id="photoGrid" class="photo-grid"></div>
-    </section>
-
-    <!-- Choice cards (clarification and fallback) -->
-    <section id="choices" class="screen">
-      <div id="choiceTitle" class="choice-title"></div>
-      <div id="choiceGrid" class="choice-grid"></div>
-    </section>
-
-    <!-- Home devices panel -->
-    <aside id="home" class="home-panel" aria-label="घर">
-      <div class="dev" id="devLight"><span class="dev-icon">💡</span><span class="dev-label">लाइट</span><span class="dev-state"></span></div>
-      <div class="dev" id="devLock"><span class="dev-icon">🔒</span><span class="dev-label">दरवाज़ा</span><span class="dev-state"></span></div>
-      <div class="dev" id="devVol"><span class="dev-icon">🔊</span><span class="dev-label">आवाज़</span><span class="dev-state"></span></div>
-    </aside>
-
-    <!-- Caption bar: what Naatu heard / says -->
-    <div id="captionWrap" class="caption-wrap">
-      <div id="heard" class="heard"></div>
-      <div id="caption" class="caption"></div>
+  <header class="top">
+    <div class="brand"><b>Naatu</b> <span>· घर पे है</span></div>
+    <div class="hint" id="hint">बोलिए <b>“Naatu”</b> · या रिमोट / फ़ोन का 🎙️ दबाइए</div>
+    <div class="top-right">
+      <span id="listenDot" class="listen-dot" title="Listening in the background"></span>
+      <a href="/family" target="_blank">Family page ↗</a>
     </div>
+  </header>
 
-    <!-- Naatu character, bottom right -->
-    <div id="naatu" class="naatu state-idle" aria-label="Naatu">
-      <div class="ring"></div>
-      <svg viewBox="0 0 200 220" class="naatu-svg" aria-hidden="true">
-        <!-- body -->
-        <path d="M30 220 C34 168 62 146 100 146 C138 146 166 168 170 220 Z" fill="var(--kurta)"/>
-        <path d="M92 150 L100 176 L108 150" fill="none" stroke="var(--kurta-line)" stroke-width="4" stroke-linecap="round"/>
-        <!-- neck -->
-        <rect x="88" y="128" width="24" height="24" rx="8" fill="var(--skin-shade)"/>
-        <!-- head group (nods) -->
-        <g class="head">
-          <ellipse cx="100" cy="88" rx="50" ry="54" fill="var(--skin)"/>
-          <!-- ears -->
-          <ellipse cx="50" cy="92" rx="9" ry="13" fill="var(--skin-shade)"/>
-          <ellipse cx="150" cy="92" rx="9" ry="13" fill="var(--skin-shade)"/>
-          <!-- hair -->
-          <path d="M50 80 C46 40 74 26 102 28 C134 30 156 46 152 82 C144 62 128 54 108 56 C88 58 66 56 50 80 Z" fill="var(--hair)"/>
-          <!-- brows -->
-          <path class="brow" d="M70 74 Q80 69 90 73" stroke="var(--hair)" stroke-width="4" fill="none" stroke-linecap="round"/>
-          <path class="brow" d="M110 73 Q120 69 130 74" stroke="var(--hair)" stroke-width="4" fill="none" stroke-linecap="round"/>
-          <!-- eyes -->
-          <g class="eyes">
-            <ellipse cx="80" cy="90" rx="6" ry="7" fill="var(--ink)"/>
-            <ellipse cx="120" cy="90" rx="6" ry="7" fill="var(--ink)"/>
-            <circle cx="82" cy="88" r="2" fill="#fff"/>
-            <circle cx="122" cy="88" r="2" fill="#fff"/>
-          </g>
-          <!-- cheeks -->
-          <ellipse cx="68" cy="108" rx="9" ry="5" fill="var(--cheek)" opacity=".55"/>
-          <ellipse cx="132" cy="108" rx="9" ry="5" fill="var(--cheek)" opacity=".55"/>
-          <!-- mouth: smile (default) and talking -->
-          <path class="mouth smile" d="M84 114 Q100 128 116 114" stroke="var(--ink)" stroke-width="4" fill="none" stroke-linecap="round"/>
-          <ellipse class="mouth talk" cx="100" cy="118" rx="10" ry="7" fill="var(--ink)"/>
-        </g>
-      </svg>
-      <div id="naatuState" class="naatu-state"></div>
-    </div>
+  <main class="sim">
+    <!-- ================= SMART TV ================= -->
+    <section class="tv-col">
+      <div class="label">📺 Smart TV · Living room</div>
+      <div class="tv-frame">
+        <div id="tvScreen" class="tv-screen">
+          <!-- TV launcher (normal TV home, no Naatu) -->
+          <div id="tvHome" class="tv-layer on">
+            <div class="tv-top"><span id="tvClock"></span><span>Living room TV</span></div>
+            <div class="tv-hero">
+              <div class="tv-hero-text"><div class="tv-hero-kicker">Continue watching</div><div class="tv-hero-title">रामायण · Episode 12</div></div>
+            </div>
+            <div class="tv-row-title">Apps</div>
+            <div class="tv-apps">
+              <div class="tv-app" data-app="youtube" style="--c:#c4302b">YouTube</div>
+              <div class="tv-app" data-app="netflix" style="--c:#7a1c1c">Netflix</div>
+              <div class="tv-app" data-app="prime" style="--c:#1d5c8f">Prime Video</div>
+              <div class="tv-app" data-app="hotstar" style="--c:#1b2a6b">JioHotstar</div>
+              <div class="tv-app" style="--c:#3b3b3b">Live TV</div>
+              <div class="tv-app" style="--c:#3b3b3b">Settings</div>
+            </div>
+            <div class="tv-row-title">Recommended</div>
+            <div class="tv-apps small">
+              <div class="tv-tile">Bigg Boss</div><div class="tv-tile">IPL Highlights</div><div class="tv-tile">Kaun Banega…</div><div class="tv-tile">Cooking</div><div class="tv-tile">Movies</div>
+            </div>
+          </div>
+          <!-- Playing a song or show -->
+          <div id="tvPlayer" class="tv-layer">
+            <div id="tvPlayerFrame" class="player-frame"></div>
+            <div class="player-meta"><div id="tvPlayerKind" class="player-kind"></div><div id="tvPlayerTitle" class="player-title"></div></div>
+          </div>
+          <!-- An app opened by voice -->
+          <div id="tvApp" class="tv-layer">
+            <div class="app-screen"><div id="tvAppName" class="app-name"></div><div class="app-grid"><div></div><div></div><div></div><div></div><div></div><div></div><div></div><div></div></div><div class="mock-note">Prototype: app opened by voice</div></div>
+          </div>
+          <!-- Family photos -->
+          <div id="tvPhotos" class="tv-layer"><div id="tvPhotoGrid" class="photo-grid"></div></div>
+          <!-- Video call on TV -->
+          <div id="tvCall" class="tv-layer"><div class="call-wrap"><img id="tvCallPhoto" class="call-photo" alt=""><div id="tvCallName" class="call-name"></div><div class="call-status">वीडियो कॉल लग रहा है…</div><div class="mock-note">Prototype: mock call</div></div></div>
+          <!-- Choices -->
+          <div id="tvChoices" class="tv-layer choices"><div class="choice-title"></div><div class="choice-grid"></div></div>
+          <!-- TV off -->
+          <div id="tvOff" class="tv-off"></div>
 
-    <!-- Mic button (remote mic stand-in; spacebar also works) -->
-    <button id="micBtn" class="mic-btn" aria-label="Naatu ko bulaiye (mic)">🎙️</button>
+          <!-- NAATU on TV: hidden until called -->
+          <div id="tvNaatu" class="tv-naatu">
+            <div class="tv-caption-wrap"><div class="heard"></div><div class="caption"></div></div>
+            <div class="naatu-char"></div>
+          </div>
+          <div class="toast" hidden></div>
+        </div>
+      </div>
+      <div class="remote">
+        <button id="remoteMic" class="remote-mic" title="Remote mic button">🎙️</button>
+        <span>TV remote · mic button</span>
+      </div>
 
-    <!-- Family alert toast -->
-    <div id="toast" class="toast" hidden></div>
+      <!-- ================= HOME (IoT) ================= -->
+      <div class="label" style="margin-top:14px">🏠 Ajoba's home · smart devices</div>
+      <div class="home">
+        <div class="iot" id="iotHallLight"><div class="iot-icon">💡</div><div class="iot-name">हॉल की लाइट</div><div class="iot-state"></div></div>
+        <div class="iot" id="iotBedLight"><div class="iot-icon">💡</div><div class="iot-name">बेडरूम की लाइट</div><div class="iot-state"></div></div>
+        <div class="iot" id="iotFan"><div class="iot-icon fan-icon">🌀</div><div class="iot-name">पंखा</div><div class="iot-state"></div></div>
+        <div class="iot" id="iotAc"><div class="iot-icon">❄️</div><div class="iot-name">एसी</div><div class="iot-state"></div></div>
+        <div class="iot" id="iotDoor"><div class="iot-icon">🔒</div><div class="iot-name">दरवाज़ा</div><div class="iot-state"></div></div>
+        <div class="iot" id="iotVol"><div class="iot-icon">🔊</div><div class="iot-name">TV आवाज़</div><div class="iot-state"></div></div>
+      </div>
+    </section>
+
+    <!-- ================= SMARTPHONE ================= -->
+    <section class="phone-col">
+      <div class="label">📱 Nanaji's phone</div>
+      <div class="phone">
+        <div class="phone-notch"></div>
+        <div id="phoneScreen" class="phone-screen">
+          <div class="ph-status"><span id="phClock"></span><span>4G ▮▮▮ 🔋</span></div>
+          <!-- Home screen -->
+          <div id="phHome" class="ph-layer on">
+            <div class="ph-bigclock" id="phBigClock"></div>
+            <div class="ph-date" id="phDate"></div>
+            <div class="ph-grid">
+              <div class="ph-app" style="--c:#2f8f6a"><i>📞</i>Phone</div>
+              <div class="ph-app" style="--c:#25a35a"><i>💬</i>WhatsApp</div>
+              <div class="ph-app" style="--c:#c4302b"><i>▶</i>YouTube</div>
+              <div class="ph-app" style="--c:#4a4a4a"><i>📷</i>Camera</div>
+              <div class="ph-app" style="--c:#d98b2b"><i>🖼️</i>Photos</div>
+              <div class="ph-app" style="--c:#5a5a5a"><i>⚙️</i>Settings</div>
+              <div class="ph-app" style="--c:#3b6db3"><i>🧮</i>Calculator</div>
+              <div class="ph-app" style="--c:#8a4bb8"><i>🎵</i>Music</div>
+            </div>
+            <div class="ph-dock-hint">Naatu runs in the background · say “Naatu”</div>
+          </div>
+          <!-- Generic app -->
+          <div id="phApp" class="ph-layer"><div class="ph-appbar" id="phAppName"></div><div class="ph-appbody"><div></div><div></div><div></div><div></div></div><div class="mock-note">Opened by voice</div></div>
+          <!-- Camera -->
+          <div id="phCamera" class="ph-layer ph-camera"><div class="viewfinder"></div><div class="shutter"></div></div>
+          <!-- Call -->
+          <div id="phCall" class="ph-layer"><div class="call-wrap"><img id="phCallPhoto" class="call-photo" alt=""><div id="phCallName" class="call-name"></div><div class="call-status">WhatsApp वीडियो कॉल…</div><div class="mock-note">Prototype: mock call</div></div></div>
+          <!-- Player on phone -->
+          <div id="phPlayer" class="ph-layer"><div id="phPlayerFrame" class="player-frame"></div><div class="ph-player-title" id="phPlayerTitle"></div></div>
+          <!-- Choices -->
+          <div id="phChoices" class="ph-layer choices"><div class="choice-title"></div><div class="choice-grid"></div></div>
+          <!-- Torch -->
+          <div id="phTorch" class="torch-glow" hidden>🔦 टॉर्च चालू</div>
+
+          <!-- NAATU on phone: Siri-style sheet, hidden until called -->
+          <div id="phNaatu" class="ph-naatu">
+            <div class="orb"><div class="naatu-char"></div></div>
+            <div class="heard"></div>
+            <div class="caption"></div>
+          </div>
+          <div class="toast" hidden></div>
+        </div>
+        <button id="phoneMic" class="phone-side" title="Hold to talk to Naatu (side button)"></button>
+      </div>
+      <button id="phoneMicBtn" class="phone-mic-btn">🎙️ Phone side button</button>
+    </section>
   </main>
 
-  <!-- Testing panel: press D. Lets judges try phrases without a mic. Not part of the elder's flow. -->
+  <!-- Testing panel (press D): type what the grandparent would say. Not part of the elder's flow. -->
   <div id="devPanel" class="dev-panel" hidden>
-    <div class="dev-panel-head">Testing panel (press D to hide) · lang:
+    <div class="dev-panel-head">Testing panel (D to hide) · recognition language:
       <select id="langSel"><option value="hi-IN">Hindi (hi-IN)</option><option value="mr-IN">Marathi (mr-IN)</option></select>
     </div>
-    <form id="devForm"><input id="devInput" placeholder="Type what the grandparent says, e.g. Naatu, Ramayan laga do" autocomplete="off"><button>Say</button></form>
+    <form id="devForm"><input id="devInput" placeholder="Type what Nanaji says, e.g. Naatu, Ramayan laga do" autocomplete="off"><button>Say</button></form>
     <div class="dev-samples"></div>
   </div>
 
   <script src="data.js"></script>
   <script src="intents.js"></script>
-  <script src="app.js"></script>
+  <script src="sim.js"></script>
 </body>
 </html>

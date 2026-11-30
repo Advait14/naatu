@@ -75,8 +75,26 @@ const Intents = (() => {
     cancel: N(['ruko', 'ruk jao', 'rukho', 'ruk', 'stop', 'thamb', 'thamba', 'rehne do', 'रुको', 'रुक जाओ', 'रुक', 'थांब', 'थांबा', 'स्टॉप', 'रहने दो']),
     end: N(['bas', 'theek hai', 'thik hai', 'ja ab', 'jao ab', 'bas ho gaya', 'dhanyavad', 'thank you', 'बस', 'ठीक है', 'जा अब', 'जाओ अब', 'धन्यवाद', 'पुरे', 'ठीक आहे', 'बरं']),
     next: N(['doosra', 'dusra', 'agla', 'next', 'aur koi', 'aur ek', 'दूसरा', 'दुसरा', 'अगला', 'दुसरं', 'दुसरे', 'और कोई', 'और एक']),
+    tvWord: N(['tv', 'टीवी', 'टी वी', 'television', 'टीव्ही', 'टेलीविजन']),
+    phoneWord: N(['phone pe', 'phone par', 'phone me', 'mobile', 'फोन पे', 'फोन पर', 'फोन में', 'मोबाइल', 'मोबाईल', 'फोनवर', 'phone var']),
+    fan: N(['pankha', 'pankhaa', 'pankhe', 'fan', 'पंखा', 'पंखे', 'पंख']),
+    ac: N(['ac', 'a c', 'एसी', 'ए सी', 'एसीला', 'air conditioner']),
+    torch: N(['torch', 'tourch', 'flashlight', 'टॉर्च', 'टार्च', 'बैटरी']),
+    open: N(['kholo', 'khol do', 'open', 'chalu karo', 'chalao', 'ughad', 'ughda', 'खोलो', 'खोल दो', 'खोल', 'ओपन', 'उघड', 'उघडा', 'चालू करो', 'चलाओ', 'लगाओ', 'लगा दो', 'लाव']),
+    bedroom: N(['bedroom', 'kamre', 'kamra', 'kamre ki', 'बेडरूम', 'कमरे', 'कमरा', 'खोली', 'खोलीतला', 'शयनकक्ष']),
+    hall: N(['hall', 'baithak', 'living', 'drawing room', 'हॉल', 'बैठक', 'हॉलमधला', 'लिविंग']),
     marathi: N(['लाव', 'लावा', 'आहे', 'काय', 'कसा', 'दाखव', 'सांग', 'उघड', 'थांब', 'पाहिजे', 'वाजले', 'गोळी', 'कालचं', 'कालचा', 'बोलायचं', 'घालव', 'वाढव', 'कमी कर', 'ऐकव', 'नको', 'नाही', 'laav', 'aahe', 'kay', 'kasa', 'dakhav', 'sang', 'ughad', 'thamb', 'pahije', 'vajle', 'kalcha', 'nako'])
   };
+  const APPS = [
+    { id: 'youtube', name: 'YouTube', dev: 'यूट्यूब', device: 'tv', aliases: N(['youtube', 'you tube', 'utube', 'यूट्यूब', 'यू ट्यूब', 'युट्युब']) },
+    { id: 'netflix', name: 'Netflix', dev: 'नेटफ्लिक्स', device: 'tv', aliases: N(['netflix', 'net flix', 'नेटफ्लिक्स']) },
+    { id: 'prime', name: 'Prime Video', dev: 'प्राइम वीडियो', device: 'tv', aliases: N(['prime video', 'amazon prime', 'prime', 'प्राइम', 'प्राइम वीडियो']) },
+    { id: 'hotstar', name: 'JioHotstar', dev: 'हॉटस्टार', device: 'tv', aliases: N(['hotstar', 'jiohotstar', 'jio hotstar', 'हॉटस्टार', 'जियो हॉटस्टार']) },
+    { id: 'whatsapp', name: 'WhatsApp', dev: 'व्हाट्सऐप', device: 'phone', aliases: N(['whatsapp', 'whats app', 'watsapp', 'व्हाट्सएप', 'व्हाट्सऐप', 'वॉट्सऐप', 'व्हॉट्सॲप']) },
+    { id: 'camera', name: 'Camera', dev: 'कैमरा', device: 'phone', aliases: N(['camera', 'कैमरा', 'कॅमेरा', 'कॅमेरा']) },
+    { id: 'gallery', name: 'Photos', dev: 'फ़ोटो', device: 'phone', aliases: N(['gallery', 'गैलरी', 'गॅलरी']) },
+    { id: 'calculator', name: 'Calculator', dev: 'कैलकुलेटर', device: 'phone', aliases: N(['calculator', 'कैलकुलेटर', 'कॅल्क्युलेटर', 'hisab', 'हिसाब']) }
+  ];
   const NUMBERS = [
     N(['1', 'ek', 'pehla', 'pahla', 'pahila', 'pehle', 'एक', 'पहला', 'पहिला', 'पहिले', 'पहले', 'one', 'first']),
     N(['2', 'do', 'doosra', 'dusra', 'don', 'दो', 'दूसरा', 'दुसरा', 'दोन', 'two', 'second']),
@@ -142,7 +160,9 @@ const Intents = (() => {
     const now = ctx.now || new Date();
     let text = normalize(raw);
     const lang = detectLang(raw, settings.language);
-    const out = (o) => Object.assign({ heard: raw, lang, woke: false, confidence: 0.95 }, o);
+    const device = has(text, V.phoneWord) ? 'phone' : (has(text, V.tvWord) ? 'tv' : null);
+    const room = has(text, V.bedroom) ? 'bedroom' : (has(text, V.hall) ? 'hall' : null);
+    const out = (o) => Object.assign({ heard: raw, lang, woke: false, confidence: 0.95, device, room }, o);
 
     let woke = false;
     const w = text.match(V.wake);
@@ -170,6 +190,9 @@ const Intents = (() => {
     if (has(text, V.date)) return out({ action: 'date', woke });
 
     // home devices
+    if (has(text, V.torch)) return out({ action: has(text, V.off) ? 'torch_off' : 'torch_on', woke, device: 'phone' });
+    if (has(text, V.fan)) return out({ action: has(text, V.off) ? 'fan_off' : 'fan_on', woke });
+    if (has(text, V.ac)) return out({ action: has(text, V.off) ? 'ac_off' : 'ac_on', woke });
     if (has(text, V.light)) {
       if (has(text, V.off)) return out({ action: 'lights_off', woke });
       return out({ action: 'lights_on', woke, confidence: has(text, V.on) ? 0.95 : 0.8 });
@@ -182,6 +205,16 @@ const Intents = (() => {
     if (has(text, V.volUp)) return out({ action: 'volume_up', woke });
     if (has(text, V.volDown)) return out({ action: 'volume_down', woke });
     if (has(text, V.photo)) return out({ action: 'show_photos', woke });
+
+    // apps: "YouTube kholo", "phone pe WhatsApp kholo"
+    const app = APPS.find((a) => has(text, a.aliases));
+    if (app && (has(text, V.open) || short)) return out({ action: 'open_app', item: app, woke, device: device || app.device });
+
+    // TV power, only when nothing else was asked for
+    if (has(text, V.tvWord) && short && !has(text, V.song) && !matchItems(text, settings.shows).length) {
+      if (has(text, V.off)) return out({ action: 'tv_off', woke, device: 'tv' });
+      if (has(text, V.on) || has(text, V.open)) return out({ action: 'tv_on', woke, device: 'tv' });
+    }
 
     // calls
     const contactHits = matchItems(text, settings.contacts);
@@ -268,7 +301,7 @@ const Intents = (() => {
     return out({ action: 'unknown', woke, confidence: 0 });
   }
 
-  return { parse, normalize, detectLang, chooseNumber, matchItems };
+  return { parse, normalize, detectLang, chooseNumber, matchItems, APPS };
 })();
 
 if (typeof module !== 'undefined') module.exports = Intents;

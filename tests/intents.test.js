@@ -36,6 +36,16 @@ const cases = [
   ['photo dikhao', 'show_photos'],
   ['kaise ho naatu', 'greet'],
   ['asdf qwerty', 'unknown'],
+  ['YouTube kholo', 'open_app', 'youtube'],
+  ['phone pe WhatsApp kholo', 'open_app', 'whatsapp'],
+  ['नातू कैमरा खोलो', 'open_app', 'camera'],
+  ['pankha chalu karo', 'fan_on'],
+  ['पंखा बंद करो', 'fan_off'],
+  ['AC band karo', 'ac_off'],
+  ['torch jalao', 'torch_on'],
+  ['TV band karo', 'tv_off'],
+  ['TV pe Ramayan laga do', 'play_show', 'ramayan'],
+  ['बेडरूम की लाइट बंद करो', 'lights_off'],
 ];
 let pass = 0;
 for (const [say, action, target] of cases) {

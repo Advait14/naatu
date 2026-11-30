@@ -14,8 +14,11 @@ docker compose up --build
 
 Then open **http://localhost:8080** in **Google Chrome**, click **Start**, and allow the microphone.
 
-- TV screen: `http://localhost:8080/`
+- **Simulation** (smart TV + Nanaji's phone + smart home): `http://localhost:8080/`
+- Full-screen TV mode: `http://localhost:8080/tv`
 - Family page: `http://localhost:8080/family`
+
+Naatu runs in the background of the TV and the phone, like Siri, Bixby or Gemini Live. It stays hidden until someone says **"Naatu"** (or presses the TV remote's mic / the phone's side button). It then appears on that device, does the task on the TV, the phone or a home device, confirms aloud, and disappears again.
 
 No API keys, no `.env` file, no backend. `.env.example` lists the only setting, which is `PORT`.
 
@@ -35,11 +38,15 @@ No API keys, no `.env` file, no backend. `.env.example` lists the only setting, 
 | "Dawai ka time ho gaya?" | Answers from the reminders the family set |
 | "Aaj kaunsa din hai?" | Tells the day and date |
 | "Naatu, madad" | Alerts the family page |
+| "YouTube kholo" / "phone pe WhatsApp kholo" | Opens the app on the TV or the phone |
+| "Bedroom ki light jalao" / "pankha band karo" / "AC chalu karo" | Controls lights by room, the fan and the AC |
+| "Torch jalao" | Turns on the phone's torch |
+| "TV band karo" / "TV chalu karo" | Switches the TV off or on (then Naatu answers on the phone) |
 | "Ruko" (within 1.5 s) | Cancels before acting |
 | "Bas" | Ends the conversation |
 | "नातू कालचं गाणं लाव" | Marathi works too, and Naatu replies in Marathi |
 
-You can also wake Naatu with the 🎙️ button or the **spacebar** (stand-in for a TV remote's mic key).
+You can also wake Naatu with the TV remote's 🎙️ (or **spacebar**) or the phone's side button (or **P**).
 
 **No microphone, or a browser other than Chrome?** Press **D** to open the testing panel and type phrases. It's for judges and developers only. The grandparent never types.
 
@@ -64,18 +71,19 @@ mic -> Chrome speech recognition (hi-IN / mr-IN) -> wake word "Naatu"
 ## Files
 
 ```
-web/index.html   TV screen
-web/app.js       voice loop, states, actions
+web/index.html   simulation: smart TV + phone + smart home
+web/sim.js       voice loop for the simulation (device routing, IoT, apps)
+web/tv.html      full-screen TV mode (web/app.js)
 web/intents.js   intent engine (Hindi, Marathi, English, mixed)
 web/data.js      default family data, browser storage, demo memory
 web/family.html  family page
-tests/           node tests/intents.test.js  (32 phrases)
+tests/           node tests/intents.test.js  (42 phrases)
 Dockerfile, docker-compose.yml, nginx.conf
 ```
 
 ## Prototype limits (stated honestly)
 
 - Speech recognition and voices come from Chrome's built-in Web Speech API. They need Chrome and an internet connection. The production plan is Sarvam or AI4Bharat models for Indian languages.
-- Lights, door lock and video call are simulated on screen. Real devices would connect through Home Assistant or Matter.
+- The TV, phone, apps, lights, fan, AC, door lock and video call are simulated on screen. Real devices would connect through Home Assistant or Matter.
 - Songs and shows play from YouTube only when the family adds a link. Otherwise a prototype player is shown.
 - The family page talks to the TV through browser storage, so open both in the same browser. A real version needs a small sync server.

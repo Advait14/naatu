@@ -34,21 +34,34 @@
   .flow .card h3 { font-size:19px; } .flow .card p { font-size:16px; }
   .arrow { align-self:center; color:var(--accent); font-size:26px; }
   .tag { display:inline-block; background:var(--accent); color:#241811; font-weight:700; border-radius:999px; padding:4px 14px; font-size:16px; margin-right:8px; }
+
+  .glow { box-shadow: 0 0 0 1px rgba(242,163,58,.35), 0 0 40px rgba(242,163,58,.25); }
+  .shot { width:100%; border-radius:14px; display:block; border:1px solid var(--line); }
+  .cap { font-size:15px; color:var(--dim); margin:8px 0 0; line-height:1.35; }
+  .cap strong { color:var(--ink); }
+  .band { position:absolute; left:72px; right:72px; bottom:64px; background:rgba(242,163,58,.14); border:1px solid rgba(242,163,58,.5); border-radius:14px; padding:14px 22px; font-size:22px; color:var(--ink); text-align:center; }
+  .grid3 { display:grid; grid-template-columns:repeat(3,1fr); gap:18px 22px; }
+  .node { background:var(--card); border:1px solid var(--line); border-radius:16px; padding:14px 16px; font-size:18px; color:var(--dim); line-height:1.35; }
+  .node strong { color:var(--ink); display:block; font-size:19px; margin-bottom:4px; }
+  .node.hot { border-color:var(--accent); background:rgba(242,163,58,.12); }
+  .node.red { border-color:#e5605a; background:rgba(229,96,90,.12); }
+  .node.green { border-color:#6fc28d; background:rgba(111,194,141,.12); }
+  .lbl { font-size:15px; color:var(--accent); font-weight:700; text-transform:uppercase; letter-spacing:1px; }
+  td.hi { color:var(--ink); background:rgba(242,163,58,.10); }
 </style>
 </head>
 <body>
 
-<!-- 1 -->
-<section class="slide">
-  <p class="kicker">Build for Bharat · Everyday access for all</p>
-  <h1>Naatu · घर पे है</h1>
-  <p style="font-size:30px;color:var(--ink);max-width:900px">A voice-first TV helper for Indian grandparents. They speak in Hindi or Marathi, and their TV, music, calls and home simply respond.</p>
-  <p style="margin-top:40px">Advait Hirve · M.Des Product Design, IIT Hyderabad</p>
-  <p>Live: naatu-sigma.vercel.app (open in Chrome) · Code: github.com/Advait14/naatu</p>
-  <div class="foot"><span>Naatu (नातू) is Marathi for “grandson”, and it's what my Nanaji calls me.</span><span>1</span></div>
+<section class="slide" style="text-align:center;background:radial-gradient(circle at 50% 30%, #3a2716, #120d09 70%)">
+  <p class="kicker" style="margin-top:6px">Build for Bharat · Everyday access for all</p>
+  <img src="img/char.jpg" alt="The Naatu character" style="width:150px;border-radius:50%;margin:10px auto 0;display:block;box-shadow:0 0 70px 10px rgba(242,163,58,.45)">
+  <h1 style="font-size:88px;margin:18px 0 0">Naatu</h1>
+  <p style="font-size:34px;color:var(--accent);margin:0">घर पे है · always at home</p>
+  <p style="font-size:26px;color:var(--ink);max-width:900px;margin:22px auto 0">A voice-first helper for Indian grandparents, inside the TV and phone they already own. They call it by name, in Hindi or Marathi, and their TV, calls and home respond.</p>
+  <p style="margin-top:26px;font-size:20px">Advait Hirve · M.Des Product Design, IIT Hyderabad<br>Live demo: naatu-sigma.vercel.app (Chrome) · Code: github.com/Advait14/naatu</p>
+  <div class="foot"><span>Naatu (नातू) is Marathi for “grandson”. It's what my Nanaji has always called me.</span><span>1</span></div>
 </section>
 
-<!-- 2 -->
 <section class="slide">
   <p class="kicker">The problem</p>
   <h2>Our grandparents own smart devices they can't use.</h2>
@@ -62,10 +75,10 @@
       <p style="margin-top:14px">My Nanaji, talking to our house help after I left for my Master's. The barrier isn't literacy or willingness. It's interfaces made of tiny icons, deep menus and settings that move with every update.</p>
     </div>
   </div>
+  <div class="band">Technology asks them to learn a new habit. We built around the one they already have: calling out a name.</div>
   <div class="foot"><span>Problem and solution</span><span>2</span></div>
 </section>
 
-<!-- 3 -->
 <section class="slide">
   <p class="kicker">Who has it, and how often</p>
   <h2>Crores of elders at home, with their children in other cities.</h2>
@@ -81,7 +94,6 @@
   <div class="foot"><span>Sources: ASLI–PwC “Silver Surge 2.0” (2026); NCAER (Jan 2026); HelpAge India Report 2026</span><span>3</span></div>
 </section>
 
-<!-- 4 -->
 <section class="slide">
   <p class="kicker">Why voice comes first</p>
   <h2>In our homes, help has always started with calling out a name.</h2>
@@ -104,70 +116,122 @@
   <div class="foot"><span>Voice-first</span><span>4</span></div>
 </section>
 
-<!-- 5 -->
 <section class="slide">
-  <p class="kicker">The solution</p>
-  <h2>Naatu waits in the background of the TV and phone.</h2>
-  <div class="flow">
-    <div class="card"><h3>1 · Wake</h3><p>“Naatu” (or the remote's mic key). The character turns, the media volume drops: “जी, अजोबा?”</p></div><div class="arrow">→</div>
-    <div class="card"><h3>2 · Speak</h3><p>“Kal wala Lata ji ka gaana lagao”, in Hindi, Marathi and English mixed.</p></div><div class="arrow">→</div>
-    <div class="card"><h3>3 · Show</h3><p>Big Devanagari caption “🎵 लग जा गले” for 1.5 s. “Ruko” cancels.</p></div><div class="arrow">→</div>
-    <div class="card"><h3>4 · Do</h3><p>Plays it, then says “लग जा गले लगा रहा हूँ” and nods.</p></div><div class="arrow">→</div>
-    <div class="card"><h3>5 · Follow up</h3><p>8 s to say “aur zor se” or “doosra wala” without the wake word.</p></div>
+  <p class="kicker">The solution · hidden until called</p>
+  <h2>Naatu waits in the background, and appears only when called.</h2>
+  <div style="display:grid;grid-template-columns:1fr 200px;gap:26px;align-items:start">
+    <div>
+      <img class="shot glow" src="img/tv_wake.jpg" alt="Naatu greeting Ajoba on the TV" style="height:330px;width:auto;max-width:100%;margin:0 auto">
+      <div class="flow" style="margin-top:14px">
+        <div class="node"><strong>1 · Call</strong>“Naatu”, or the remote's mic key</div><div class="arrow">→</div>
+        <div class="node"><strong>2 · Appear</strong>Media volume drops; “जी, अजोबा?”</div><div class="arrow">→</div>
+        <div class="node"><strong>3 · Show</strong>A big caption for 1.5 s; “ruko” cancels</div><div class="arrow">→</div>
+        <div class="node"><strong>4 · Do and leave</strong>Acts, confirms aloud, disappears</div>
+      </div>
+    </div>
+    <div><img class="shot" src="img/phone_listen.jpg" alt="Naatu listening on the phone" style="height:400px;object-fit:cover;object-position:top"><p class="cap">On the phone: “नातू सुन रहा है…” with three things to try.</p></div>
   </div>
-  <div class="cols" style="margin-top:26px">
-    <ul>
-      <li><strong>Entertainment:</strong> songs, bhajans, aarti, Ramayan, news.</li>
-      <li><strong>Family:</strong> “Advait ko video call karo”, “subah jisne phone kiya”.</li>
-      <li><strong>Home and apps:</strong> lights by room, fan, AC, door lock (unlock needs “haan”), torch; “YouTube kholo”.</li>
-    </ul>
-    <ul>
-      <li><strong>Companion:</strong> “aaj kaunsa din hai?”, “dawai ka time ho gaya?”</li>
-      <li><strong>Safety:</strong> “Naatu, madad” alerts the family.</li>
-      <li><strong>Never replaces us:</strong> whenever a grandchild is mentioned, Naatu offers the real person: “अद्वैत से बात करनी है?”</li>
-    </ul>
-  </div>
-  <div class="foot"><span>Problem and solution</span><span>5</span></div>
+  <div class="foot"><span>Like Siri or Gemini Live, but named like family and speaking Hindi and Marathi</span><span>5</span></div>
 </section>
 
-<!-- 6 -->
 <section class="slide">
-  <p class="kicker">The family side</p>
-  <h2>Grandchildren set it up from anywhere. Elders never see a settings screen.</h2>
-  <div class="cols">
-    <ul>
-      <li><strong>Set up remotely:</strong> favourite songs and shows, YouTube links, contacts, medicine reminders, language (Hindi or Marathi).</li>
-      <li><strong>Peace of mind:</strong> “Ajoba started his day at 7:40”, a gentle daily signal without cameras.</li>
-      <li><strong>Help alerts:</strong> “Naatu, madad” appears instantly on the family page.</li>
-    </ul>
-    <ul>
-      <li><strong>Remote control:</strong> switch off a light left on, or lock the door at night, from another city.</li>
-      <li><strong>Care, not surveillance:</strong> every remote action is announced aloud at home (“अद्वैत ने लाइट बंद की”). Parents choose what their children see.</li>
-      <li><strong>Long term:</strong> a care ecosystem that learns from Alexa's caregiver alerts, Google Home's TV control and Apple HomeView's per-person recognition, built for Indian families.</li>
-    </ul>
-  </div>
+  <p class="kicker">Why existing assistants miss our grandparents</p>
+  <h2>The empathy gap.</h2>
+  <table style="font-size:21px">
+    <tr><th>Typical voice assistant</th><th>The reality for elders</th><th>The Naatu approach</th></tr>
+    <tr><td>A brand wake word (“Alexa”, “Hey Google”)</td><td>An unfamiliar name to remember; it feels like talking to a machine</td><td class="hi"><strong>A family name.</strong> Naatu is what grandparents already call a grandson</td></tr>
+    <tr><td>One language at a time, fixed phrasing</td><td>Hindi, Marathi and English words mix in one sentence</td><td class="hi"><strong>Mixed-language understanding:</strong> Devanagari and Roman, fuzzy names (“Ramayn” finds रामायण)</td></tr>
+    <tr><td>“Sorry, I didn't get that”</td><td>Feels foolish, stops trying</td><td class="hi"><strong>Asks like family:</strong> “लग जा गले, या अजीब दास्तां?” Then big picture cards</td></tr>
+    <tr><td>Built around one user</td><td>Can't fix things alone; family lives far away</td><td class="hi"><strong>Built for the family:</strong> set up remotely, daily brief, help escalation, all announced at home</td></tr>
+  </table>
   <div class="foot"><span>Problem and solution</span><span>6</span></div>
 </section>
 
-<!-- 7 -->
 <section class="slide">
-  <p class="kicker">What the prototype does today</p>
-  <h2>One core flow that works end to end, by voice.</h2>
-  <table>
-    <tr><th>Built and working</th><th>How</th></tr>
-    <tr><td><strong>One assistant, two devices</strong></td><td>A simulated smart TV and smartphone. Naatu stays hidden, appears on the device that was called, and can act on the other one (“TV pe Ramayan lagao” said to the phone).</td></tr>
-    <tr><td><strong>Wake word, mic key, follow-up window</strong></td><td>Continuous Chrome speech recognition (hi-IN / mr-IN). In idle it reacts only to “Naatu”, so TV dialogue is ignored.</td></tr>
-    <tr><td><strong>Mixed-language understanding</strong></td><td>Our own intent engine: Devanagari and Roman script, Hindi and Marathi verbs, fuzzy matching of names. 42 test phrases pass.</td></tr>
-    <tr><td><strong>Memory</strong></td><td>An activity log resolves “kal wala gaana” and “subah jisne phone kiya”.</td></tr>
-    <tr><td><strong>Misheard or unclear input</strong></td><td>A confidence score; below 0.7, one choice question. After two failures, four big numbered picture cards. Never “I didn't understand”.</td></tr>
-    <tr><td><strong>Replies in the user's language</strong></td><td>Hindi or Marathi, spoken slowly (rate 0.85), with large captions and four character states.</td></tr>
-    <tr><td><strong>Family page</strong></td><td>Setup, daily start note, help alerts, remote light and lock, all announced at home.</td></tr>
-  </table>
-  <p style="margin-top:14px;font-size:18px">Simulated in the prototype: TV, phone, apps, lights, fan, AC, lock and the video call. Runs with <strong>docker compose up</strong>, with no API keys.</p>
-  <div class="foot"><span>Working build</span><span>7</span></div>
+  <p class="kicker">How it understands</p>
+  <h2>Never “I didn't understand”. Always a next step.</h2>
+  <div style="display:grid;grid-template-columns:200px 40px 210px 40px 1fr;gap:0;align-items:center">
+    <div class="node"><strong>Ajoba says</strong>“Lata ji ka gaana lagao”</div><div class="arrow" style="text-align:center">→</div>
+    <div class="node"><strong>Intent engine</strong>Hindi + Marathi + English, fuzzy names, memory, confidence score</div><div class="arrow" style="text-align:center">→</div>
+    <div style="display:grid;gap:12px">
+      <div class="node green"><span class="lbl" style="color:#6fc28d">Confident (≥ 0.7)</span><strong>Shows the caption, then acts</strong>“🎵 लग जा गले” for 1.5 s, so “ruko” can still stop it</div>
+      <div class="node hot"><span class="lbl">Unsure (&lt; 0.7)</span><strong>Asks one short question</strong>“लग जा गले, या अजीब दास्तां है ये?” Ajoba answers with the name or “2”</div>
+      <div class="node"><span class="lbl" style="color:var(--dim)">Two misses</span><strong>Four big numbered picture cards</strong>“नंबर बोलिए”: his most-used songs, shows and people</div>
+    </div>
+  </div>
+  <div class="cols" style="margin-top:24px">
+    <p><strong>Memory:</strong> “kal wala gaana” and “subah jisne phone kiya, usko call karo” are resolved from the activity log, so Ajoba never needs to remember a title.</p>
+    <p><strong>Noise:</strong> while idle, Naatu reacts only to its name, so TV dialogue is ignored. It ignores itself for 1 s after speaking.</p>
+  </div>
+  <div class="foot"><span>Intent engine: web/intents.js · 53 test phrases pass</span><span>7</span></div>
 </section>
 
-<!-- 8 -->
+<section class="slide">
+  <p class="kicker">Ajoba's side · one day at home</p>
+  <h2 style="margin-bottom:12px">Everything by voice, from aarti to good night.</h2>
+  <div class="grid3" style="gap:10px 20px;grid-template-columns:repeat(3,330px);justify-content:center"><div><img class="shot" src="img/tv_aarti.jpg" alt="Morning"><p class="cap"><strong>Morning.</strong> “Naatu, good morning”: hall light on, सुखकर्ता आरती on the TV.</p></div><div><img class="shot" src="img/tv_med.jpg" alt="Medicine"><p class="cap"><strong>Medicine.</strong> At the time the family set, a 💊 card. “हो गया” tells the family.</p></div><div><img class="shot" src="img/tv_missed.jpg" alt="Missing someone"><p class="cap"><strong>Missing someone.</strong> Riya doesn't pick up: “call again, or send a voice message?”</p></div><div><img class="shot" src="img/tv_photo.jpg" alt="A photo arrives"><p class="cap"><strong>A photo arrives.</strong> Advait sends a photo; Naatu offers to call him back. “हाँ”.</p></div><div><img class="shot" src="img/tv_help.jpg" alt="A hard moment"><p class="cap"><strong>A hard moment.</strong> “Naatu, madad”: the family is alerted; a countdown shows help is coming.</p></div><div><img class="shot" src="img/tv_far.jpg" alt="Night"><p class="cap"><strong>Night.</strong> “So raha hoon”: everything off, door locked. Then a huge clock and the next medicine.</p></div></div>
+  <div class="foot"><span>Screenshots from the working prototype</span><span>8</span></div>
+</section>
+
+<section class="slide">
+  <p class="kicker">The family's side</p>
+  <h2>Care from a distance, without a camera.</h2>
+  <div class="cols" style="grid-template-columns:1.05fr 1fr;gap:30px">
+    <div style="display:grid;gap:12px">
+      <img class="shot" src="img/fam_brief.jpg" alt="Today's brief and the no-activity alert">
+      <img class="shot" src="img/fam_photo.jpg" alt="Send a photo to Ajoba">
+    </div>
+    <ul style="margin-top:4px">
+      <li><strong>Today's brief:</strong> his day in one glance: up by 7:40, watched रामायण, called Advait, 1 of 2 medicines.</li>
+      <li><strong>No-activity alert:</strong> nothing heard by 10 am? “Ask Naatu to check on him” and see his reply.</li>
+      <li><strong>Send a photo</strong> to the TV; Naatu offers him a call.</li>
+      <li><strong>Set up remotely:</strong> favourites with YouTube links, medicine times, contacts, routines, bigger captions and a slower voice.</li>
+      <li><strong>Nothing behind his back:</strong> every remote action is announced aloud at home (“अद्वैत ने लाइट बंद की”).</li>
+    </ul>
+  </div>
+  <div class="foot"><span>Family page: naatu-sigma.vercel.app/family</span><span>9</span></div>
+</section>
+
+<section class="slide">
+  <p class="kicker">The care loop</p>
+  <h2>Care flows both ways, every day.</h2>
+  <div style="position:relative;height:470px">
+    <div style="position:absolute;left:50%;top:57%;width:400px;height:240px;transform:translate(-50%,-50%);border:3px dashed rgba(242,163,58,.45);border-radius:50%"></div>
+    <div style="position:absolute;left:50%;top:57%;transform:translate(-50%,-50%);text-align:center;width:300px"><p style="color:var(--ink);font-size:24px;margin:0">Naatu turns the family's care into something Ajoba can use, and his day into peace of mind for them.</p></div>
+    <div class="node hot" style="position:absolute;left:50%;top:4%;transform:translate(-50%,0);width:290px;text-align:center"><span class="lbl">1</span><strong>Family sets it up</strong>Medicine times, favourites, routines, from their own city.</div><div class="node hot" style="position:absolute;left:84%;top:34%;transform:translate(-50%,0);width:290px;text-align:center"><span class="lbl">2</span><strong>Naatu speaks up</strong>“दवाई का समय हो गया” at 2 pm, on the TV.</div><div class="node hot" style="position:absolute;left:70%;top:78%;transform:translate(-50%,0);width:290px;text-align:center"><span class="lbl">3</span><strong>Ajoba answers</strong>“हो गया”, by voice. No buttons.</div><div class="node hot" style="position:absolute;left:30%;top:78%;transform:translate(-50%,0);width:290px;text-align:center"><span class="lbl">4</span><strong>Family sees the brief</strong>“Took 2 of 2 medicines”, not a camera feed.</div><div class="node hot" style="position:absolute;left:16%;top:34%;transform:translate(-50%,0);width:290px;text-align:center"><span class="lbl">5</span><strong>Family reaches out</strong>Sends a photo; Naatu offers a video call.</div>
+  </div>
+  <div class="foot"><span>Problem and solution</span><span>10</span></div>
+</section>
+
+<section class="slide">
+  <p class="kicker">Safety · “Naatu, madad”</p>
+  <h2>He is never left waiting alone.</h2>
+  <div class="grid3" style="grid-template-columns:1fr 1fr 1fr">
+    <div><img class="shot" src="img/tv_help.jpg" alt="Help countdown on the TV"><p class="cap"><strong>1 · He asks.</strong> “Naatu, madad.” The family page shows a red alert; the TV shows “मदद आ रही है” with a 30-second ring.</p></div>
+    <div><img class="shot" src="img/tv_help_ack.jpg" alt="Family acknowledged"><p class="cap"><strong>2a · Someone sees it.</strong> One tap on the family page turns the TV green: “अद्वैत ने देख लिया ✓”, and Naatu says he's calling.</p></div>
+    <div><img class="shot" src="img/tv_escalated.jpg" alt="Naatu calls the next person"><p class="cap"><strong>2b · Nobody answers.</strong> When the ring runs out, Naatu says so and video-calls the next family member.</p></div>
+  </div>
+  <p style="margin-top:16px;font-size:19px">The 30 s wait is shortened for the demo; a real setting would be about 2 minutes. Pattern from Apple's Help Message and Alexa Emergency Assist, built for families spread across cities.</p>
+  <div class="foot"><span>Problem and solution</span><span>11</span></div>
+</section>
+
+<section class="slide">
+  <p class="kicker">What the prototype does today</p>
+  <h2>A working build, end to end, by voice.</h2>
+  <table style="font-size:17px">
+    <tr><th>Built and working</th><th>How</th></tr>
+    <tr><td><strong>One assistant, two devices</strong></td><td>Simulated smart TV and phone. Naatu appears on the device that was called and can act on the other.</td></tr>
+    <tr><td><strong>Wake word, mic key, follow-up</strong></td><td>Continuous Chrome speech recognition (hi-IN / mr-IN); idle reacts only to “Naatu”; 8 s follow-up window.</td></tr>
+    <tr><td><strong>Mixed-language understanding</strong></td><td>Our own intent engine: Devanagari and Roman, Hindi and Marathi verbs, fuzzy names, memory. 53 test phrases pass.</td></tr>
+    <tr><td><strong>Home, TV and apps</strong></td><td>Lights by room, fan, AC, lock (unlock asks “haan?”), volume, torch, YouTube and OTT apps; “sab band karo”; spoken routines.</td></tr>
+    <tr><td><strong>Calls and messages</strong></td><td>Ringing → connected call screen; “bas” hangs up; no answer → call again or a voice message.</td></tr>
+    <tr><td><strong>Care</strong></td><td>Medicine reminders that Naatu raises itself; “madad” countdown and escalation; family check-in.</td></tr>
+    <tr><td><strong>Family page</strong></td><td>Today's brief, no-activity alert, photos to the TV, routines, extra support, remote control announced at home.</td></tr>
+  </table>
+  <p style="margin-top:12px;font-size:17px">Simulated: TV, phone, apps, devices and calls. Runs with <strong>docker compose up</strong>, no API keys. Live at naatu-sigma.vercel.app.</p>
+  <div class="foot"><span>Working build</span><span>12</span></div>
+</section>
+
 <section class="slide">
   <p class="kicker">Addressable market</p>
   <h2>From 16.7 crore elders to the families who will pay first.</h2>
@@ -179,10 +243,22 @@
     <tr><td><strong>Year-2 target: paying families</strong></td><td>30,000 families (1% of reachable)</td><td>At ₹149/month: about ₹5.4 crore a year in revenue</td></tr>
   </table>
   <p style="margin-top:18px">The market grows on its own: 60+ Indians are projected to reach 19.15 crore by 2030 and 34.7 crore by 2050 (ASLI–PwC). Each new smart TV sold into an older household widens the reachable layer.</p>
-  <div class="foot"><span>Reachable and paying figures are our estimates, stated as assumptions</span><span>8</span></div>
+  <div class="foot"><span>Reachable and paying figures are our estimates, stated as assumptions</span><span>13</span></div>
 </section>
 
-<!-- 9 -->
+<section class="slide">
+  <p class="kicker">Why now</p>
+  <h2>Big tech is leaving this gap open in India.</h2>
+  <table style="font-size:18px">
+    <tr><th>Platform</th><th>What it does well</th><th>The gap for Indian grandparents</th></tr>
+    <tr><td><strong>Amazon Alexa</strong></td><td>Spoken routines, Echo Show home dashboard, photos sent to the screen</td><td>Its caregiver service, Alexa Together, is no longer available (Amazon, 21 May 2025). Alexa+ reached India on 16 Sep 2026 in Hindi and English; launch coverage shows no family or elder features. ₹2,000/month without Prime.</td></tr>
+    <tr><td><strong>Google Home / Nest</strong></td><td>Daily “Home Brief”, Ask Home, Nest Hub that enlarges text for distant viewers</td><td>Gemini for Home's April 2026 expansion covered 16 countries and 10 languages; India and Hindi were not on the list.</td></tr>
+    <tr><td><strong>Apple Home</strong></td><td>Assistive Access, Help Message, fall detection on Apple Watch</td><td>Needs Apple devices throughout the home; no Marathi; nothing built around a remote family.</td></tr>
+  </table>
+  <p style="margin-top:16px"><strong>Naatu borrows their best patterns</strong> (brief, routines, escalation, distance view) and builds them for Hindi and Marathi speakers and families split across cities, on a TV they already own.</p>
+  <div class="foot"><span>Sources: aboutamazon.com (Alexa Together update; Echo Show Alexa+), techcrunch.com (16 Sep 2026), 9to5google.com (8 Apr 2026), support.apple.com/126977</span><span>14</span></div>
+</section>
+
 <section class="slide">
   <p class="kicker">Third-party dependencies</p>
   <h2>What Naatu depends on, what it costs, and the risk.</h2>
@@ -195,10 +271,9 @@
     <tr><td><strong>Home devices</strong></td><td>Simulated</td><td>Home Assistant and Matter (open source)</td><td>Many devices sold in India use their own apps, so support varies by brand.</td></tr>
     <tr><td><strong>Hosting</strong></td><td>nginx in Docker; Vercel</td><td>Small sync server for the family side</td><td>Low cost. Family data and audio are personal data under India's DPDP Act.</td></tr>
   </table>
-  <div class="foot"><span>Sarvam pricing: sarvam.ai/apis/text-to-speech · AI4Bharat: huggingface.co/ai4bharat</span><span>9</span></div>
+  <div class="foot"><span>Sarvam pricing: sarvam.ai/apis/text-to-speech · AI4Bharat: huggingface.co/ai4bharat</span><span>15</span></div>
 </section>
 
-<!-- 10 -->
 <section class="slide">
   <p class="kicker">Go-to-market</p>
   <h2>Sell to the grandchild. Delight the grandparent.</h2>
@@ -208,13 +283,12 @@
     <div class="card"><h3>3 · Partners</h3><p>Android TV makers (preinstall), DTH and broadband providers (bundle), senior-living communities, and elder-care NGOs such as HelpAge India.</p></div>
   </div>
   <div class="cols" style="margin-top:24px">
-    <p><strong>Pricing:</strong> free for the grandparent on the TV. The <strong>family plan at ₹149/month</strong> adds remote setup, the daily start note, help alerts, medicine reminders and remote home control.</p>
+    <p><strong>Pricing:</strong> free for the grandparent on the TV. The <strong>family plan at ₹149/month</strong> adds remote setup, the daily brief, help alerts and escalation, medicine reminders and remote home control.</p>
     <p><strong>Why it spreads:</strong> one grandchild sets it up, and every visiting relative sees Ajoba talking to the TV. The product sells itself in the living room.</p>
   </div>
-  <div class="foot"><span>Go-to-market plan</span><span>10</span></div>
+  <div class="foot"><span>Go-to-market plan</span><span>16</span></div>
 </section>
 
-<!-- 11 -->
 <section class="slide">
   <p class="kicker">How we'll know it works, and the main risk</p>
   <h2>Measured in fewer help calls, and more real ones.</h2>
@@ -232,27 +306,26 @@
       <p><strong>Second risk:</strong> companionship replacing contact, or care feeling like watching. Naatu always offers the real grandchild, and every remote action is announced.</p>
     </div>
   </div>
-  <div class="foot"><span>Impact</span><span>11</span></div>
+  <div class="foot"><span>Impact</span><span>17</span></div>
 </section>
 
-<!-- 12 -->
 <section class="slide">
-  <p class="kicker">Roadmap for Round 3</p>
+  <p class="kicker">Architecture and the road ahead</p>
   <h2>From a browser prototype to a TV in a real home.</h2>
   <div class="cols">
-    <ul>
-      <li><strong>Indian speech models:</strong> Sarvam Saaras and Bulbul in place of Chrome, for Marathi accuracy and a natural voice.</li>
-      <li><strong>Android TV app</strong> with the remote's mic key and deep links into YouTube and OTT apps.</li>
-      <li><strong>Real home control</strong> through Home Assistant and Matter: one smart bulb and one lock.</li>
-    </ul>
-    <ul>
-      <li><strong>Real video calls</strong> and a <strong>family sync server</strong>, so the family page works from any phone.</li>
-      <li><strong>Voice recognition per family member</strong>, so only Ajoba and Aaji can unlock the door.</li>
-      <li><strong>A pilot in my grandparents' home</strong>, with the metrics on slide 11.</li>
-    </ul>
+    <div class="card"><h3>Today · the prototype</h3><ul style="margin-top:6px">
+      <li>Chrome Web Speech API (hi-IN / mr-IN) for the wake word and speech</li>
+      <li>Our intent engine, on device, with fuzzy matching and memory</li>
+      <li>Browser storage links the TV, phone and family page</li>
+      <li>Static site in Docker (nginx) and on Vercel; no keys</li></ul></div>
+    <div class="card"><h3>Next · Round 3</h3><ul style="margin-top:6px">
+      <li>Sarvam Saaras and Bulbul (AI4Bharat as open fallback) for Indian speech</li>
+      <li>Android TV app with the remote's mic key and deep links</li>
+      <li>Home Assistant and Matter: a real bulb and lock</li>
+      <li>A family sync server, real calls, and a pilot in my grandparents' home</li></ul></div>
   </div>
-  <p class="quote" style="margin-top:36px">My card could only call me. Naatu can be there when I can't. <span style="color:var(--accent)">Naatu, ghar pe hai.</span></p>
-  <div class="foot"><span>naatu-sigma.vercel.app · github.com/Advait14/naatu</span><span>12</span></div>
+  <p class="quote" style="margin-top:20px;font-size:24px">Naatu isn't a smart-home controller. It's a grandson who is always home. Because the easiest interface for our grandparents was always a name they already call. <span style="color:var(--accent)">Naatu, ghar pe hai.</span></p>
+  <div class="foot"><span>naatu-sigma.vercel.app · github.com/Advait14/naatu</span><span>18</span></div>
 </section>
 
 </body>

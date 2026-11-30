@@ -91,7 +91,7 @@ The UI patterns were chosen from real apps on Mobbin (iOS):
 
 Testing panel (D) has demo buttons: "⏰ Medicine reminder", "🧍 Step away from TV" (far view) and "🚶 Walk closer".
 
-Also from Google Home, Alexa and Apple Home: daily brief (Google Home Brief), no-activity alert and check-in (Alexa Together), spoken routines and Night mode (Alexa), many devices in one command (Google Ask Home), photos sent to the TV (Alexa), help escalation (Apple Help Message, Alexa Emergency Assist), far view (Nest ultrasound sensing). Full evidence, decision log and state matrix: [docs/design-notes.md](docs/design-notes.md).
+Also from Google Home, Alexa and Apple Home: daily brief (Google Home Brief), no-activity alert and check-in (Alexa Together), spoken routines and Night mode (Alexa), many devices in one command (Google Ask Home), photos sent to the TV (Alexa), help escalation (Apple Help Message, Alexa Emergency Assist), far view (Nest ultrasound sensing).
 
 ## Files
 
@@ -103,7 +103,6 @@ web/intents.js   intent engine (Hindi, Marathi, English, mixed)
 web/data.js      default family data, browser storage, demo memory
 web/family.html  family page
 tests/           node tests/intents.test.js  (53 phrases)
-docs/            design notes: evidence, decision log, state matrix
 Dockerfile, docker-compose.yml, nginx.conf
 ```
 

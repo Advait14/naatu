@@ -1,0 +1,258 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Naatu · Pitch deck</title>
+<style>
+  @page { size: 1280px 720px; margin: 0; }
+  :root { --bg:#1d1712; --ink:#fff8ee; --dim:#d9c9b4; --accent:#f2a33a; --accent2:#e2643a; --card:rgba(255,248,238,.07); --line:rgba(255,248,238,.15); }
+  * { box-sizing:border-box; }
+  body { margin:0; font-family:"Mukta","Noto Sans","Noto Sans Devanagari",system-ui,sans-serif; color:var(--ink); background:var(--bg); }
+  .slide { width:1280px; height:720px; padding:56px 72px; position:relative; page-break-after:always; overflow:hidden;
+           background: radial-gradient(circle at 85% 15%, #2e2218, var(--bg) 60%); }
+  .slide:last-child { page-break-after:auto; }
+  .kicker { color:var(--accent); font-size:18px; font-weight:700; letter-spacing:2px; text-transform:uppercase; margin:0 0 8px; }
+  h1 { font-size:64px; margin:0 0 12px; line-height:1.05; }
+  h2 { font-size:40px; margin:0 0 24px; line-height:1.15; }
+  p, li { font-size:22px; line-height:1.45; color:var(--dim); }
+  p strong, li strong { color:var(--ink); }
+  ul { margin:0; padding-left:26px; } li { margin-bottom:8px; }
+  .cols { display:grid; grid-template-columns:1fr 1fr; gap:36px; }
+  .cols3 { display:grid; grid-template-columns:1fr 1fr 1fr; gap:24px; }
+  .card { background:var(--card); border:1px solid var(--line); border-radius:18px; padding:20px 24px; }
+  .card h3 { margin:0 0 8px; font-size:24px; color:var(--ink); }
+  .card p { font-size:19px; margin:0; }
+  .big { font-size:56px; font-weight:700; color:var(--accent); line-height:1; }
+  .quote { font-size:28px; color:var(--ink); border-left:6px solid var(--accent); padding-left:20px; line-height:1.4; }
+  table { width:100%; border-collapse:collapse; font-size:18px; }
+  th, td { text-align:left; padding:9px 10px; border-bottom:1px solid var(--line); vertical-align:top; color:var(--dim); }
+  th { color:var(--accent); font-weight:700; font-size:16px; text-transform:uppercase; letter-spacing:1px; }
+  td strong { color:var(--ink); }
+  .foot { position:absolute; left:72px; right:72px; bottom:28px; font-size:14px; color:#9c8b78; display:flex; justify-content:space-between; }
+  .flow { display:flex; gap:10px; align-items:stretch; margin-top:8px; }
+  .flow .card { flex:1; padding:14px 16px; }
+  .flow .card h3 { font-size:19px; } .flow .card p { font-size:16px; }
+  .arrow { align-self:center; color:var(--accent); font-size:26px; }
+  .tag { display:inline-block; background:var(--accent); color:#241811; font-weight:700; border-radius:999px; padding:4px 14px; font-size:16px; margin-right:8px; }
+</style>
+</head>
+<body>
+
+<!-- 1 -->
+<section class="slide">
+  <p class="kicker">Build for Bharat · Everyday access for all</p>
+  <h1>Naatu · घर पे है</h1>
+  <p style="font-size:30px;color:var(--ink);max-width:900px">A voice-first TV helper for Indian grandparents. They speak in Hindi or Marathi, and their TV, music, calls and home simply respond.</p>
+  <p style="margin-top:40px">Advait Hirve · M.Des Product Design, IIT Hyderabad</p>
+  <p>Code: github.com/Advait14/naatu</p>
+  <div class="foot"><span>Naatu (नातू) is Marathi for “grandson”, and it's what my Nanaji calls me.</span><span>1</span></div>
+</section>
+
+<!-- 2 -->
+<section class="slide">
+  <p class="kicker">The problem</p>
+  <h2>Our grandparents own smart devices they can't use.</h2>
+  <div class="cols">
+    <div>
+      <p>One evening my Nanaji wanted to hear his favourite song. He looked for YouTube, pressed the camera because the icons look alike, saw his own confused face, and called me. I found the song in ten seconds.</p>
+      <p>At home, my grandparents can't change channels or find the OTT apps on our smart TV. Television and music fill most of their day, so when the TV defeats them, they sit without it.</p>
+    </div>
+    <div>
+      <p class="quote">“Pehle hamara Natu rehta tha, toh woh TV laga deta tha… Ab woh Hyderabad chala gaya hai… Kisi ke paas samay nahi hai hamko sikhane ka… Natu jab wapas aayega, tab sikha dega.”</p>
+      <p style="margin-top:14px">My Nanaji, talking to our house help after I left for my Master's. The barrier isn't literacy or willingness. It's interfaces made of tiny icons, deep menus and settings that move with every update.</p>
+    </div>
+  </div>
+  <div class="foot"><span>Problem and solution</span><span>2</span></div>
+</section>
+
+<!-- 3 -->
+<section class="slide">
+  <p class="kicker">Who has it, and how often</p>
+  <h2>Crores of elders at home, with their children in other cities.</h2>
+  <div class="cols3">
+    <div class="card"><div class="big">16.7 cr</div><p>people aged 60+ in India in 2026 (ASLI–PwC, 2026).</p></div>
+    <div class="card"><div class="big">~1 in 5</div><p>live alone or only with an elderly spouse: roughly 3 crore people (NCAER, PLFS 2023-24).</p></div>
+    <div class="card"><div class="big">24%</div><p>of older people living alone say family is always available in an emergency, against 55% overall (HelpAge India 2026).</p></div>
+  </div>
+  <div class="cols" style="margin-top:28px">
+    <p><strong>Primary users:</strong> grandparents aged 70 to 90 with weak eyesight, unsteady hands, weak legs and some forgetfulness. They are comfortable speaking, and lost in icons and menus. The failure happens <strong>every day</strong>: every song, every show, every call.</p>
+    <p><strong>Paying users:</strong> their children and grandchildren who moved to Bengaluru, Pune, Hyderabad and Delhi for work or study, and who get the call every time the TV or phone stops making sense.</p>
+  </div>
+  <div class="foot"><span>Sources: ASLI–PwC “Silver Surge 2.0” (2026); NCAER (Jan 2026); HelpAge India Report 2026</span><span>3</span></div>
+</section>
+
+<!-- 4 -->
+<section class="slide">
+  <p class="kicker">Why voice comes first</p>
+  <h2>In our homes, help has always started with calling out a name.</h2>
+  <div class="cols">
+    <div>
+      <p>My first fix was <strong>YugSetu</strong>: big NFC cards labelled in Hindi and Braille. Tap the aarti card and the aarti plays; tap my photo and it calls me. It worked while I lived at home. Then:</p>
+      <ul>
+        <li><strong>Cards pile up</strong> and end up in a drawer.</li>
+        <li><strong>Cards need walking</strong>, which is hard on weak legs.</li>
+        <li><strong>Cards are fixed</strong>: one action each, and changing it needs me.</li>
+        <li><strong>Cards work for anyone</strong> who picks them up.</li>
+      </ul>
+    </div>
+    <div>
+      <p>Speaking needs no icons to read, no buttons to find, nothing to aim at, and no walking across the room. It handles the long tail: “kal wala Lata ji ka gaana”, not just “YouTube”.</p>
+      <p class="quote" style="margin-top:20px">I stopped asking how older people can learn technology, and started asking how technology can learn them.</p>
+      <p style="margin-top:16px"><strong>In Naatu, voice isn't a feature. It's the only thing we ask of them.</strong></p>
+    </div>
+  </div>
+  <div class="foot"><span>Voice-first</span><span>4</span></div>
+</section>
+
+<!-- 5 -->
+<section class="slide">
+  <p class="kicker">The solution</p>
+  <h2>Naatu lives on the TV they already watch all day.</h2>
+  <div class="flow">
+    <div class="card"><h3>1 · Wake</h3><p>“Naatu” (or the remote's mic key). The character turns, the media volume drops: “जी, अजोबा?”</p></div><div class="arrow">→</div>
+    <div class="card"><h3>2 · Speak</h3><p>“Kal wala Lata ji ka gaana lagao”, in Hindi, Marathi and English mixed.</p></div><div class="arrow">→</div>
+    <div class="card"><h3>3 · Show</h3><p>Big Devanagari caption “🎵 लग जा गले” for 1.5 s. “Ruko” cancels.</p></div><div class="arrow">→</div>
+    <div class="card"><h3>4 · Do</h3><p>Plays it, then says “लग जा गले लगा रहा हूँ” and nods.</p></div><div class="arrow">→</div>
+    <div class="card"><h3>5 · Follow up</h3><p>8 s to say “aur zor se” or “doosra wala” without the wake word.</p></div>
+  </div>
+  <div class="cols" style="margin-top:26px">
+    <ul>
+      <li><strong>Entertainment:</strong> songs, bhajans, aarti, Ramayan, news.</li>
+      <li><strong>Family:</strong> “Advait ko video call karo”, “subah jisne phone kiya”.</li>
+      <li><strong>Home:</strong> lights, door lock (unlocking needs a spoken “haan”), volume.</li>
+    </ul>
+    <ul>
+      <li><strong>Companion:</strong> “aaj kaunsa din hai?”, “dawai ka time ho gaya?”</li>
+      <li><strong>Safety:</strong> “Naatu, madad” alerts the family.</li>
+      <li><strong>Never replaces us:</strong> whenever a grandchild is mentioned, Naatu offers the real person: “अद्वैत से बात करनी है?”</li>
+    </ul>
+  </div>
+  <div class="foot"><span>Problem and solution</span><span>5</span></div>
+</section>
+
+<!-- 6 -->
+<section class="slide">
+  <p class="kicker">The family side</p>
+  <h2>Grandchildren set it up from anywhere. Elders never see a settings screen.</h2>
+  <div class="cols">
+    <ul>
+      <li><strong>Set up remotely:</strong> favourite songs and shows, YouTube links, contacts, medicine reminders, language (Hindi or Marathi).</li>
+      <li><strong>Peace of mind:</strong> “Ajoba started his day at 7:40”, a gentle daily signal without cameras.</li>
+      <li><strong>Help alerts:</strong> “Naatu, madad” appears instantly on the family page.</li>
+    </ul>
+    <ul>
+      <li><strong>Remote control:</strong> switch off a light left on, or lock the door at night, from another city.</li>
+      <li><strong>Care, not surveillance:</strong> every remote action is announced aloud at home (“अद्वैत ने लाइट बंद की”). Parents choose what their children see.</li>
+      <li><strong>Long term:</strong> a care ecosystem that learns from Alexa's caregiver alerts, Google Home's TV control and Apple HomeView's per-person recognition, built for Indian families.</li>
+    </ul>
+  </div>
+  <div class="foot"><span>Problem and solution</span><span>6</span></div>
+</section>
+
+<!-- 7 -->
+<section class="slide">
+  <p class="kicker">What the prototype does today</p>
+  <h2>One core flow that works end to end, by voice.</h2>
+  <table>
+    <tr><th>Built and working</th><th>How</th></tr>
+    <tr><td><strong>Wake word, mic key, follow-up window</strong></td><td>Continuous Chrome speech recognition (hi-IN / mr-IN). In idle it reacts only to “Naatu”, so TV dialogue is ignored.</td></tr>
+    <tr><td><strong>Mixed-language understanding</strong></td><td>Our own intent engine: Devanagari and Roman script, Hindi and Marathi verbs, fuzzy matching of names. 32 test phrases pass.</td></tr>
+    <tr><td><strong>Memory</strong></td><td>An activity log resolves “kal wala gaana” and “subah jisne phone kiya”.</td></tr>
+    <tr><td><strong>Misheard or unclear input</strong></td><td>A confidence score; below 0.7, one choice question. After two failures, four big numbered picture cards. Never “I didn't understand”.</td></tr>
+    <tr><td><strong>Replies in the user's language</strong></td><td>Hindi or Marathi, spoken slowly (rate 0.85), with large captions and four character states.</td></tr>
+    <tr><td><strong>Family page</strong></td><td>Setup, daily start note, help alerts, remote light and lock, all announced at home.</td></tr>
+  </table>
+  <p style="margin-top:14px;font-size:18px">Simulated in the prototype: lights, lock and the video call screen. Runs with <strong>docker compose up</strong>, with no API keys.</p>
+  <div class="foot"><span>Working build</span><span>7</span></div>
+</section>
+
+<!-- 8 -->
+<section class="slide">
+  <p class="kicker">Addressable market</p>
+  <h2>From 16.7 crore elders to the families who will pay first.</h2>
+  <table>
+    <tr><th>Layer</th><th>Size</th><th>Basis</th></tr>
+    <tr><td><strong>All older Indians</strong></td><td>16.7 crore people aged 60+</td><td>ASLI–PwC, 2026</td></tr>
+    <tr><td><strong>Living alone or only with a spouse</strong></td><td>~3 crore people</td><td>~20% share, NCAER from PLFS 2023-24</td></tr>
+    <tr><td><strong>Reachable now: those homes with a smart TV and internet</strong></td><td>~30 lakh homes</td><td>Our assumption: 1 in 10 of those homes, to validate in the pilot</td></tr>
+    <tr><td><strong>Year-2 target: paying families</strong></td><td>30,000 families (1% of reachable)</td><td>At ₹149/month: about ₹5.4 crore a year in revenue</td></tr>
+  </table>
+  <p style="margin-top:18px">The market grows on its own: 60+ Indians are projected to reach 19.15 crore by 2030 and 34.7 crore by 2050 (ASLI–PwC). Each new smart TV sold into an older household widens the reachable layer.</p>
+  <div class="foot"><span>Reachable and paying figures are our estimates, stated as assumptions</span><span>8</span></div>
+</section>
+
+<!-- 9 -->
+<section class="slide">
+  <p class="kicker">Third-party dependencies</p>
+  <h2>What Naatu depends on, what it costs, and the risk.</h2>
+  <table>
+    <tr><th>Layer</th><th>Prototype</th><th>Production plan</th><th>Cost and availability risk</th></tr>
+    <tr><td><strong>Speech to text</strong></td><td>Chrome Web Speech API (free)</td><td>Sarvam Saaras (Hindi, Marathi, code-mixed); AI4Bharat IndicConformer as an open-source fallback</td><td>Chrome needs internet and Google can change it, with no SLA. Sarvam is paid per audio minute. Self-hosting IndicConformer (MIT licence) needs a GPU.</td></tr>
+    <tr><td><strong>Text to speech</strong></td><td>Chrome speech synthesis (free)</td><td>Sarvam Bulbul: Hindi and Marathi voices</td><td>Chrome often lacks a Marathi voice. Bulbul v4 Flash costs ₹20 per 10,000 characters, about ₹36 per home per month at 10 replies a day.</td></tr>
+    <tr><td><strong>Understanding</strong></td><td>Our rule-based engine, on device (free)</td><td>Rules first, plus an LLM for open requests, mapped to the same fixed action list</td><td>LLM cost per request and latency. Rules keep common requests free and instant.</td></tr>
+    <tr><td><strong>Media</strong></td><td>YouTube embeds</td><td>Android TV app with deep links to YouTube and OTT apps</td><td>Video availability, ads, and each platform's terms.</td></tr>
+    <tr><td><strong>Home devices</strong></td><td>Simulated</td><td>Home Assistant and Matter (open source)</td><td>Many devices sold in India use their own apps, so support varies by brand.</td></tr>
+    <tr><td><strong>Hosting</strong></td><td>nginx in Docker; Vercel</td><td>Small sync server for the family side</td><td>Low cost. Family data and audio are personal data under India's DPDP Act.</td></tr>
+  </table>
+  <div class="foot"><span>Sarvam pricing: sarvam.ai/apis/text-to-speech · AI4Bharat: huggingface.co/ai4bharat</span><span>9</span></div>
+</section>
+
+<!-- 10 -->
+<section class="slide">
+  <p class="kicker">Go-to-market</p>
+  <h2>Sell to the grandchild. Delight the grandparent.</h2>
+  <div class="cols3">
+    <div class="card"><h3>1 · Pilot (8 weeks)</h3><p>20 homes, starting with my grandparents and the families of students at IIT Hyderabad. Free. Each family logs help calls before and after.</p></div>
+    <div class="card"><h3>2 · The grandchild channel</h3><p>Students and young professionals in Bengaluru, Hyderabad, Pune and Delhi: campus communities, family WhatsApp groups, and “a gift for Ajoba” campaigns around Diwali, Raksha Bandhan and Grandparents' Day.</p></div>
+    <div class="card"><h3>3 · Partners</h3><p>Android TV makers (preinstall), DTH and broadband providers (bundle), senior-living communities, and elder-care NGOs such as HelpAge India.</p></div>
+  </div>
+  <div class="cols" style="margin-top:24px">
+    <p><strong>Pricing:</strong> free for the grandparent on the TV. The <strong>family plan at ₹149/month</strong> adds remote setup, the daily start note, help alerts, medicine reminders and remote home control.</p>
+    <p><strong>Why it spreads:</strong> one grandchild sets it up, and every visiting relative sees Ajoba talking to the TV. The product sells itself in the living room.</p>
+  </div>
+  <div class="foot"><span>Go-to-market plan</span><span>10</span></div>
+</section>
+
+<!-- 11 -->
+<section class="slide">
+  <p class="kicker">How we'll know it works, and the main risk</p>
+  <h2>Measured in fewer help calls, and more real ones.</h2>
+  <div class="cols">
+    <div>
+      <p><strong>Pilot targets (8 weeks, 20 homes):</strong></p>
+      <ul>
+        <li>Calls to family asking for device help <strong>drop by at least half</strong>.</li>
+        <li>At least <strong>8 in 10</strong> spoken requests work on the first try.</li>
+        <li>Grandparents use Naatu at least <strong>5 days a week</strong>, and at least <strong>1 in 5</strong> chats ends in a real call to family.</li>
+      </ul>
+    </div>
+    <div>
+      <p><strong>Main risk:</strong> Naatu doesn't understand them. Older voices are soft and slow, accents vary, and languages mix. If it keeps failing, it ends up in the drawer like my cards. <strong>Mitigation:</strong> show what was heard before acting, ask one question when unsure, fall back to picture cards, and track the first-try rate from week one.</p>
+      <p><strong>Second risk:</strong> companionship replacing contact, or care feeling like watching. Naatu always offers the real grandchild, and every remote action is announced.</p>
+    </div>
+  </div>
+  <div class="foot"><span>Impact</span><span>11</span></div>
+</section>
+
+<!-- 12 -->
+<section class="slide">
+  <p class="kicker">Roadmap for Round 3</p>
+  <h2>From a browser prototype to a TV in a real home.</h2>
+  <div class="cols">
+    <ul>
+      <li><strong>Indian speech models:</strong> Sarvam Saaras and Bulbul in place of Chrome, for Marathi accuracy and a natural voice.</li>
+      <li><strong>Android TV app</strong> with the remote's mic key and deep links into YouTube and OTT apps.</li>
+      <li><strong>Real home control</strong> through Home Assistant and Matter: one smart bulb and one lock.</li>
+    </ul>
+    <ul>
+      <li><strong>Real video calls</strong> and a <strong>family sync server</strong>, so the family page works from any phone.</li>
+      <li><strong>Voice recognition per family member</strong>, so only Ajoba and Aaji can unlock the door.</li>
+      <li><strong>A pilot in my grandparents' home</strong>, with the metrics on slide 11.</li>
+    </ul>
+  </div>
+  <p class="quote" style="margin-top:36px">My card could only call me. Naatu can be there when I can't. <span style="color:var(--accent)">Naatu, ghar pe hai.</span></p>
+  <div class="foot"><span>github.com/Advait14/naatu</span><span>12</span></div>
+</section>
+
+</body>
+</html>

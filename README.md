@@ -4,6 +4,8 @@
 
 My Nanaji can't find YouTube on his phone, and he can't find the OTT apps on our smart TV. He's not unwilling. Tiny icons and deep menus just don't work for him. In our house, help has always started with calling out someone's name. Naatu (Marathi for "grandson") turns that habit into the interface. He says **"Naatu, Ramayan laga do"** and the TV does it, in Hindi or Marathi, with English words mixed in.
 
+**Live demo:** https://naatu-sigma.vercel.app (open in Chrome, click Start, allow the mic). Family page: https://naatu-sigma.vercel.app/family
+
 ## Run it
 
 ```bash

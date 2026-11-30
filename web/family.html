@@ -1,0 +1,167 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Naatu · Family</title>
+  <link href="https://fonts.googleapis.com/css2?family=Mukta:wght@400;600;700&display=swap" rel="stylesheet">
+  <style>
+    :root { --bg:#faf6f0; --card:#fff; --text:#2a1d14; --dim:#7a6a5c; --line:#eadfd2; --accent:#e2643a; --good:#2f8f6a; --warn:#b8442c; --radius:14px; }
+    * { box-sizing: border-box; }
+    body { margin:0; font-family:"Mukta",system-ui,sans-serif; background:var(--bg); color:var(--text); }
+    header { padding:20px 16px; border-bottom:1px solid var(--line); background:var(--card); }
+    header h1 { margin:0; font-size:26px; } header p { margin:2px 0 0; color:var(--dim); }
+    main { max-width:880px; margin:0 auto; padding:16px; display:grid; gap:16px; }
+    section { background:var(--card); border:1px solid var(--line); border-radius:var(--radius); padding:16px 18px; }
+    h2 { font-size:20px; margin:0 0 10px; }
+    .status { font-size:22px; font-weight:600; }
+    .status small { display:block; font-size:15px; color:var(--dim); font-weight:400; }
+    .alert { background:#fde8e3; border:1px solid var(--warn); color:var(--warn); border-radius:10px; padding:10px 14px; font-weight:600; margin-top:10px; }
+    .row { display:flex; gap:10px; flex-wrap:wrap; }
+    button { font-family:inherit; font-size:16px; padding:10px 16px; border-radius:10px; border:1px solid var(--line); background:#fff; cursor:pointer; }
+    button.primary { background:var(--accent); color:#fff; border-color:var(--accent); }
+    label { display:block; font-size:14px; color:var(--dim); margin:8px 0 4px; }
+    input, select { width:100%; font:inherit; font-size:16px; padding:8px 10px; border:1px solid var(--line); border-radius:8px; }
+    table { width:100%; border-collapse:collapse; font-size:15px; }
+    td, th { text-align:left; padding:6px 4px; border-bottom:1px solid var(--line); vertical-align:top; }
+    th { color:var(--dim); font-weight:600; }
+    td input { padding:6px 8px; }
+    .grid2 { display:grid; grid-template-columns:1fr 1fr; gap:10px; }
+    .log { max-height:220px; overflow:auto; font-size:15px; }
+    .log div { padding:4px 0; border-bottom:1px dashed var(--line); }
+    .note { color:var(--dim); font-size:14px; }
+    @media (max-width:600px) { .grid2 { grid-template-columns:1fr; } }
+  </style>
+</head>
+<body>
+  <header>
+    <h1>Naatu · Family</h1>
+    <p>For grandchildren and children: set up Naatu from anywhere, and see how the day is going at home.</p>
+  </header>
+  <main>
+    <section>
+      <h2>Today at home</h2>
+      <div id="dayStatus" class="status"></div>
+      <div id="alertBox"></div>
+    </section>
+
+    <section>
+      <h2>Control the home</h2>
+      <p class="note">Every action you take here is announced aloud on the TV at home, so it never happens silently.</p>
+      <label>You are</label>
+      <select id="who"></select>
+      <div class="row" style="margin-top:10px">
+        <button data-act="lights_off">💡 Switch light off</button>
+        <button data-act="lights_on">💡 Switch light on</button>
+        <button data-act="lock_door">🔒 Lock the door</button>
+      </div>
+    </section>
+
+    <section>
+      <h2>Grandparent</h2>
+      <div class="grid2">
+        <div><label>Name Naatu uses (English)</label><input id="elderName"></div>
+        <div><label>Name Naatu says (Devanagari)</label><input id="elderNameDev"></div>
+        <div><label>Speech language</label>
+          <select id="language"><option value="hi-IN">Hindi (hi-IN)</option><option value="mr-IN">Marathi (mr-IN)</option></select></div>
+        <div><label>Who gets "Naatu, madad" alerts</label><select id="notify"></select></div>
+      </div>
+    </section>
+
+    <section>
+      <h2>Favourite songs and shows</h2>
+      <p class="note">Paste a YouTube link to play the real song or show. Without one, Naatu shows a prototype player.</p>
+      <table id="favTable"><thead><tr><th>Type</th><th>Name (Devanagari)</th><th>YouTube link</th></tr></thead><tbody></tbody></table>
+    </section>
+
+    <section>
+      <h2>Medicine reminders</h2>
+      <p class="note">Naatu answers "dawai ka time ho gaya?" from this list.</p>
+      <table id="medTable"><thead><tr><th>Time</th><th>Medicine (Hindi)</th><th>Medicine (Marathi)</th></tr></thead><tbody></tbody></table>
+      <div class="row" style="margin-top:8px"><button id="addMed">+ Add reminder</button></div>
+    </section>
+
+    <section>
+      <h2>Family contacts</h2>
+      <table id="contactTable"><thead><tr><th>Name</th><th>Devanagari</th><th>Relation</th></tr></thead><tbody></tbody></table>
+    </section>
+
+    <section>
+      <div class="row">
+        <button class="primary" id="save">Save</button>
+        <button id="reset">Reset demo data</button>
+        <a href="/" style="align-self:center">Open the TV screen →</a>
+      </div>
+      <p id="saved" class="note"></p>
+    </section>
+
+    <section>
+      <h2>Activity</h2>
+      <div id="log" class="log"></div>
+    </section>
+  </main>
+
+  <script src="data.js"></script>
+  <script>
+  (() => {
+    const $ = (id) => document.getElementById(id);
+    let s = Store.load();
+    const labels = { play_song:'played', play_show:'watched', video_call:'video-called', call_in:'got a call from', call_end:'ended a call with',
+      lights_on:'switched the light on', lights_off:'switched the light off', lock_door:'locked the door', unlock_door:'unlocked the door',
+      volume_up:'turned the volume up', volume_down:'turned the volume down', show_photos:'looked at family photos', help:'asked for help' };
+    const nameOf = (id) => { const all = [...s.songs, ...s.shows, ...s.contacts]; const x = all.find((i) => i.id === id); return x ? (x.title || x.name) : ''; };
+    const fmtTime = (d) => d.toLocaleTimeString('en-IN', { hour:'numeric', minute:'2-digit', hour12:true });
+
+    function renderStatus() {
+      const log = Store.log(); const today = new Date();
+      const mine = log.filter((e) => e.by === 'elder' && sameDay(new Date(e.t), today));
+      $('dayStatus').innerHTML = mine.length
+        ? `✅ ${s.elderName} started his day at ${fmtTime(new Date(mine[0].t))}<small>${mine.length} request${mine.length > 1 ? 's' : ''} to Naatu today · last at ${fmtTime(new Date(mine[mine.length - 1].t))}</small>`
+        : `⏳ No activity from ${s.elderName} yet today<small>You'll see a note here as soon as he speaks to Naatu.</small>`;
+      let alert = null; try { alert = JSON.parse(localStorage.getItem('naatu_alert') || 'null'); } catch (e) {}
+      $('alertBox').innerHTML = alert && (Date.now() - new Date(alert.t)) < 6 * 3600e3
+        ? `<div class="alert">🆘 ${alert.who} said "Naatu, madad" at ${fmtTime(new Date(alert.t))}. Please call him. <button id="clearAlert">Mark as handled</button></div>` : '';
+      const c = $('clearAlert'); if (c) c.onclick = () => { localStorage.removeItem('naatu_alert'); renderStatus(); };
+      $('log').innerHTML = log.slice().reverse().slice(0, 40).map((e) => {
+        const d = new Date(e.t); const who = e.by === 'family' ? (e.who || 'Family') : s.elderName;
+        return `<div>${d.toLocaleDateString('en-IN', { day:'numeric', month:'short' })} ${fmtTime(d)} · ${who} ${labels[e.action] || e.action} ${nameOf(e.target)}</div>`;
+      }).join('');
+    }
+
+    function renderForm() {
+      $('elderName').value = s.elderName; $('elderNameDev').value = s.elderNameDev; $('language').value = s.language;
+      const opts = s.contacts.map((c) => `<option value="${c.name}">${c.name}</option>`).join('');
+      $('notify').innerHTML = opts; $('notify').value = s.familyNotifyName; $('who').innerHTML = opts;
+      $('favTable').tBodies[0].innerHTML = [...s.songs.map((x) => ['Song', x]), ...s.shows.map((x) => ['Show', x])]
+        .map(([k, x]) => `<tr><td>${k}</td><td>${x.dev}<br><span class="note">${x.title}</span></td><td><input data-fav="${x.id}" value="${x.youtube || ''}" placeholder="https://youtube.com/watch?v=..."></td></tr>`).join('');
+      $('medTable').tBodies[0].innerHTML = s.reminders.map((r, i) =>
+        `<tr><td><input type="time" data-med="${i}" data-f="time" value="${r.time}"></td><td><input data-med="${i}" data-f="text" value="${r.text}"></td><td><input data-med="${i}" data-f="textMr" value="${r.textMr || ''}"></td></tr>`).join('');
+      $('contactTable').tBodies[0].innerHTML = s.contacts.map((c) => `<tr><td>${c.name}</td><td>${c.dev}</td><td>${c.relation}</td></tr>`).join('');
+    }
+
+    function collect() {
+      s.elderName = $('elderName').value.trim() || s.elderName;
+      s.elderNameDev = $('elderNameDev').value.trim() || s.elderNameDev;
+      s.language = $('language').value; s.familyNotifyName = $('notify').value;
+      document.querySelectorAll('[data-fav]').forEach((inp) => {
+        const item = [...s.songs, ...s.shows].find((x) => x.id === inp.dataset.fav); if (item) item.youtube = inp.value.trim();
+      });
+      document.querySelectorAll('[data-med]').forEach((inp) => { s.reminders[+inp.dataset.med][inp.dataset.f] = inp.value.trim(); });
+      s.reminders = s.reminders.filter((r) => r.time && r.text);
+    }
+
+    $('save').onclick = () => { collect(); Store.save(s); $('saved').textContent = 'Saved. The TV picks this up right away.'; };
+    $('reset').onclick = () => { if (confirm('Reset all Naatu demo data?')) { Store.reset(); s = Store.load(); Store.log(); renderForm(); renderStatus(); } };
+    $('addMed').onclick = () => { collect(); s.reminders.push({ time: '', text: '', textMr: '' }); renderForm(); };
+    document.querySelectorAll('[data-act]').forEach((b) => b.onclick = () => {
+      const msg = { action: b.dataset.act, who: $('who').value, t: Date.now() };
+      localStorage.setItem('naatu_remote', JSON.stringify(msg));
+      Store.addLog({ action: msg.action, by: 'family', who: msg.who });
+      renderStatus();
+    });
+    window.addEventListener('storage', renderStatus);
+    renderForm(); renderStatus(); setInterval(renderStatus, 5000);
+  })();
+  </script>
+</body>
+</html>

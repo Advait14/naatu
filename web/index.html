@@ -1,0 +1,136 @@
+<!doctype html>
+<html lang="hi">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Naatu · घर पे है</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Mukta:wght@400;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body class="tv">
+  <!-- Start overlay: browsers need one user gesture before the mic and speech can start -->
+  <div id="start" class="start">
+    <div class="start-card">
+      <div class="start-avatar" aria-hidden="true"></div>
+      <h1>Naatu</h1>
+      <p class="start-sub">घर पे है</p>
+      <button id="startBtn" class="big-btn">शुरू करें · Start</button>
+      <p class="start-note">Use Chrome. Allow the microphone when asked.</p>
+      <p id="supportWarn" class="warn" hidden>This browser has no speech recognition. Please open Naatu in Google Chrome.</p>
+    </div>
+  </div>
+
+  <main id="stage" class="stage" aria-live="polite">
+    <!-- Idle: family photo slideshow -->
+    <section id="idle" class="screen active">
+      <div id="slides" class="slides"></div>
+      <div class="idle-clock">
+        <div id="clockTime" class="clock-time"></div>
+        <div id="clockDate" class="clock-date"></div>
+      </div>
+      <div class="idle-hint">बोलिए <b>“Naatu”</b> · या माइक बटन दबाइए</div>
+    </section>
+
+    <!-- Now playing (song or show) -->
+    <section id="player" class="screen">
+      <div id="playerFrame" class="player-frame"></div>
+      <div class="player-meta">
+        <div id="playerKind" class="player-kind"></div>
+        <div id="playerTitle" class="player-title"></div>
+      </div>
+    </section>
+
+    <!-- Video call (mock) -->
+    <section id="call" class="screen">
+      <div class="call-wrap">
+        <img id="callPhoto" class="call-photo" alt="">
+        <div id="callName" class="call-name"></div>
+        <div class="call-status">वीडियो कॉल लग रहा है…</div>
+        <div class="call-note">(prototype: mock call screen)</div>
+      </div>
+    </section>
+
+    <!-- Photos -->
+    <section id="photos" class="screen">
+      <div id="photoGrid" class="photo-grid"></div>
+    </section>
+
+    <!-- Choice cards (clarification and fallback) -->
+    <section id="choices" class="screen">
+      <div id="choiceTitle" class="choice-title"></div>
+      <div id="choiceGrid" class="choice-grid"></div>
+    </section>
+
+    <!-- Home devices panel -->
+    <aside id="home" class="home-panel" aria-label="घर">
+      <div class="dev" id="devLight"><span class="dev-icon">💡</span><span class="dev-label">लाइट</span><span class="dev-state"></span></div>
+      <div class="dev" id="devLock"><span class="dev-icon">🔒</span><span class="dev-label">दरवाज़ा</span><span class="dev-state"></span></div>
+      <div class="dev" id="devVol"><span class="dev-icon">🔊</span><span class="dev-label">आवाज़</span><span class="dev-state"></span></div>
+    </aside>
+
+    <!-- Caption bar: what Naatu heard / says -->
+    <div id="captionWrap" class="caption-wrap">
+      <div id="heard" class="heard"></div>
+      <div id="caption" class="caption"></div>
+    </div>
+
+    <!-- Naatu character, bottom right -->
+    <div id="naatu" class="naatu state-idle" aria-label="Naatu">
+      <div class="ring"></div>
+      <svg viewBox="0 0 200 220" class="naatu-svg" aria-hidden="true">
+        <!-- body -->
+        <path d="M30 220 C34 168 62 146 100 146 C138 146 166 168 170 220 Z" fill="var(--kurta)"/>
+        <path d="M92 150 L100 176 L108 150" fill="none" stroke="var(--kurta-line)" stroke-width="4" stroke-linecap="round"/>
+        <!-- neck -->
+        <rect x="88" y="128" width="24" height="24" rx="8" fill="var(--skin-shade)"/>
+        <!-- head group (nods) -->
+        <g class="head">
+          <ellipse cx="100" cy="88" rx="50" ry="54" fill="var(--skin)"/>
+          <!-- ears -->
+          <ellipse cx="50" cy="92" rx="9" ry="13" fill="var(--skin-shade)"/>
+          <ellipse cx="150" cy="92" rx="9" ry="13" fill="var(--skin-shade)"/>
+          <!-- hair -->
+          <path d="M50 80 C46 40 74 26 102 28 C134 30 156 46 152 82 C144 62 128 54 108 56 C88 58 66 56 50 80 Z" fill="var(--hair)"/>
+          <!-- brows -->
+          <path class="brow" d="M70 74 Q80 69 90 73" stroke="var(--hair)" stroke-width="4" fill="none" stroke-linecap="round"/>
+          <path class="brow" d="M110 73 Q120 69 130 74" stroke="var(--hair)" stroke-width="4" fill="none" stroke-linecap="round"/>
+          <!-- eyes -->
+          <g class="eyes">
+            <ellipse cx="80" cy="90" rx="6" ry="7" fill="var(--ink)"/>
+            <ellipse cx="120" cy="90" rx="6" ry="7" fill="var(--ink)"/>
+            <circle cx="82" cy="88" r="2" fill="#fff"/>
+            <circle cx="122" cy="88" r="2" fill="#fff"/>
+          </g>
+          <!-- cheeks -->
+          <ellipse cx="68" cy="108" rx="9" ry="5" fill="var(--cheek)" opacity=".55"/>
+          <ellipse cx="132" cy="108" rx="9" ry="5" fill="var(--cheek)" opacity=".55"/>
+          <!-- mouth: smile (default) and talking -->
+          <path class="mouth smile" d="M84 114 Q100 128 116 114" stroke="var(--ink)" stroke-width="4" fill="none" stroke-linecap="round"/>
+          <ellipse class="mouth talk" cx="100" cy="118" rx="10" ry="7" fill="var(--ink)"/>
+        </g>
+      </svg>
+      <div id="naatuState" class="naatu-state"></div>
+    </div>
+
+    <!-- Mic button (remote mic stand-in; spacebar also works) -->
+    <button id="micBtn" class="mic-btn" aria-label="Naatu ko bulaiye (mic)">🎙️</button>
+
+    <!-- Family alert toast -->
+    <div id="toast" class="toast" hidden></div>
+  </main>
+
+  <!-- Testing panel: press D. Lets judges try phrases without a mic. Not part of the elder's flow. -->
+  <div id="devPanel" class="dev-panel" hidden>
+    <div class="dev-panel-head">Testing panel (press D to hide) · lang:
+      <select id="langSel"><option value="hi-IN">Hindi (hi-IN)</option><option value="mr-IN">Marathi (mr-IN)</option></select>
+    </div>
+    <form id="devForm"><input id="devInput" placeholder="Type what the grandparent says, e.g. Naatu, Ramayan laga do" autocomplete="off"><button>Say</button></form>
+    <div class="dev-samples"></div>
+  </div>
+
+  <script src="data.js"></script>
+  <script src="intents.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>

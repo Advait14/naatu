@@ -1,0 +1,79 @@
+# Naatu · घर पे है
+
+**A voice-first TV helper for Indian grandparents.** Theme: *Everyday access for all*.
+
+My Nanaji can't find YouTube on his phone, and he can't find the OTT apps on our smart TV. He's not unwilling. Tiny icons and deep menus just don't work for him. In our house, help has always started with calling out someone's name. Naatu (Marathi for "grandson") turns that habit into the interface. He says **"Naatu, Ramayan laga do"** and the TV does it, in Hindi or Marathi, with English words mixed in.
+
+## Run it
+
+```bash
+docker compose up --build
+```
+
+Then open **http://localhost:8080** in **Google Chrome**, click **Start**, and allow the microphone.
+
+- TV screen: `http://localhost:8080/`
+- Family page: `http://localhost:8080/family`
+
+No API keys, no `.env` file, no backend. `.env.example` lists the only setting, which is `PORT`.
+
+## Try saying
+
+| Say | What Naatu does |
+| --- | --- |
+| "Naatu" | Wakes up, faces you: "जी, अजोबा?" |
+| "Ramayan laga do" | Shows the caption, then plays Ramayan |
+| "Kal wala Lata ji ka gaana lagao" | Remembers yesterday's song and plays "लग जा गले" |
+| "Lata ji ka gaana lagao" | Two Lata songs match, so it asks: "लग जा गले, या अजीब दास्तां है ये?" Answer with the name or "2" |
+| "Advait ko video call karo" | Opens the video call screen |
+| "Subah jisne phone kiya, usko call karo" | Finds this morning's caller from memory |
+| "Bedroom ki light band karo" / "बत्ती जलाओ" | Switches the light |
+| "Darwaza kholo" | Asks first: "दरवाज़ा खोलूँ?" and only acts on "haan" |
+| "Aur zor se" / "आवाज़ कम करो" | Changes volume, with no wake word needed for 8 s after a reply |
+| "Dawai ka time ho gaya?" | Answers from the reminders the family set |
+| "Aaj kaunsa din hai?" | Tells the day and date |
+| "Naatu, madad" | Alerts the family page |
+| "Ruko" (within 1.5 s) | Cancels before acting |
+| "Bas" | Ends the conversation |
+| "नातू कालचं गाणं लाव" | Marathi works too, and Naatu replies in Marathi |
+
+You can also wake Naatu with the 🎙️ button or the **spacebar** (stand-in for a TV remote's mic key).
+
+**No microphone, or a browser other than Chrome?** Press **D** to open the testing panel and type phrases. It's for judges and developers only. The grandparent never types.
+
+## How it works
+
+```
+mic -> Chrome speech recognition (hi-IN / mr-IN) -> wake word "Naatu"
+    -> intent engine (web/intents.js) -> ONE action + confidence
+    -> confidence < 0.7 ? ask one choice question : show caption 1.5 s ("ruko" cancels)
+    -> act (play / call / light / lock / volume / photos / reminders / help)
+    -> spoken reply (Chrome speech synthesis, slow, respectful) -> 8 s follow-up window -> idle
+```
+
+- **Voice-first:** every action is started by speaking. The only key is the remote mic stand-in.
+- **Mixed language:** Devanagari and Roman script, Hindi and Marathi verbs, and English words ("lagao", "laav", "chalu karo", "play" all mean play).
+- **Accents and misrecognition:** names are fuzzy-matched against the family's saved favourites (edit distance), so "Ramayn" still finds रामायण.
+- **When unsure:** Naatu asks one short choice question. After two failed tries it shows four big picture cards ("नंबर बोलिए"). It never says "I didn't understand".
+- **TV noise:** in idle, Naatu only reacts to its wake word, so TV dialogue is ignored. Media volume drops while it listens, and it ignores audio for 1 s after it speaks.
+- **Memory:** an activity log in the browser resolves "kal wala gaana" and "subah jisne phone kiya".
+- **Family side (`/family`):** set favourites, YouTube links, medicine reminders and contacts. See "Ajoba started his day at 7:40", get "Naatu, madad" alerts, and switch lights or lock the door remotely. Every remote action is **announced aloud on the TV**, so nothing happens behind the grandparent's back.
+
+## Files
+
+```
+web/index.html   TV screen
+web/app.js       voice loop, states, actions
+web/intents.js   intent engine (Hindi, Marathi, English, mixed)
+web/data.js      default family data, browser storage, demo memory
+web/family.html  family page
+tests/           node tests/intents.test.js  (32 phrases)
+Dockerfile, docker-compose.yml, nginx.conf
+```
+
+## Prototype limits (stated honestly)
+
+- Speech recognition and voices come from Chrome's built-in Web Speech API. They need Chrome and an internet connection. The production plan is Sarvam or AI4Bharat models for Indian languages.
+- Lights, door lock and video call are simulated on screen. Real devices would connect through Home Assistant or Matter.
+- Songs and shows play from YouTube only when the family adds a link. Otherwise a prototype player is shown.
+- The family page talks to the TV through browser storage, so open both in the same browser. A real version needs a small sync server.

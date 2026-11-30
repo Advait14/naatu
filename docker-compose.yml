@@ -1,0 +1,6 @@
+services:
+  naatu:
+    build: .
+    ports:
+      - "${PORT:-8080}:80"
+    restart: unless-stopped

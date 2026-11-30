@@ -128,6 +128,30 @@
     }
   };
   const L = () => R[state.lang] || R.hi;
+  // strings for calls, voice messages and medicine reminders
+  const X = {
+    hi: {
+      trySay: ['“रामायण लगाओ”', '“अद्वैत को वीडियो कॉल करो”', '“बेडरूम की लाइट जलाओ”'],
+      ringing: 'घंटी बज रही है…', connected: 'जुड़ गए', missedTitle: (n) => `${n} ने फ़ोन नहीं उठाया`,
+      noAnswer: (n) => `${n} ने फ़ोन नहीं उठाया। फिर से कॉल करूँ, या आवाज़ संदेश भेज दूँ?`,
+      recordAsk: (n) => `ठीक है, ${n} के लिए संदेश बोलिए।`, msgSent: (n) => `${n} को आपका संदेश भेज दिया।`,
+      callEnded: 'कॉल बंद कर दिया।',
+      remind: (e, m, t) => `${e}, ${t} बजे की ${m} का समय हो गया। ले ली हो तो बोलिए, हो गया।`,
+      medTaken: 'बहुत बढ़िया। घरवालों को बता दिया।', medLater: 'ठीक है, दस मिनट बाद फिर याद दिलाऊँगा।',
+      medTime: (t) => `${t} बजे · दवाई का समय`
+    },
+    mr: {
+      trySay: ['“रामायण लाव”', '“अद्वैतला व्हिडिओ कॉल कर”', '“बेडरूमचा दिवा लाव”'],
+      ringing: 'रिंग होतेय…', connected: 'जोडले गेले', missedTitle: (n) => `${n}ने फोन उचलला नाही`,
+      noAnswer: (n) => `${n}ने फोन उचलला नाही. पुन्हा कॉल करू, की आवाजी निरोप पाठवू?`,
+      recordAsk: (n) => `ठीक आहे, ${n}साठी निरोप बोला.`, msgSent: (n) => `${n}ला तुमचा निरोप पाठवला.`,
+      callEnded: 'कॉल बंद केला.',
+      remind: (e, m, t) => `${e}, ${t} वाजताच्या ${m}ची वेळ झाली. घेतली असेल तर म्हणा, झालं.`,
+      medTaken: 'छान. घरच्यांना कळवलं.', medLater: 'ठीक आहे, दहा मिनिटांनी पुन्हा आठवण करून देतो.',
+      medTime: (t) => `${t} वाजता · औषधाची वेळ`
+    }
+  };
+  const tx = () => X[state.lang] || X.hi;
   const elder = () => settings.elderNameDev || settings.elderName;
   const familyDev = () => { const c = settings.contacts.find((x) => x.name === settings.familyNotifyName); return c ? c.dev : settings.familyNotifyName; };
 
@@ -137,6 +161,7 @@
     Object.entries(d.layers).forEach(([k, id]) => $(id).classList.toggle('on', k === name));
     if (name !== 'choices') d.screen = name;
     $(dev === 'tv' ? 'tvScreen' : 'phoneScreen').classList.toggle('choosing', name === 'choices');
+    $(dev === 'tv' ? 'tvScreen' : 'phoneScreen').classList.toggle('in-call', name === 'call');
   }
   function hideChoices() { ['tv', 'phone'].forEach((dv) => { if (D[dv].choicesEl.classList.contains('on')) showLayer(dv, D[dv].screen); }); }
 
@@ -144,7 +169,9 @@
     const o = D[state.device].overlay;
     const other = D[state.device === 'tv' ? 'phone' : 'tv'].overlay;
     other.classList.remove('show');
-    o.className = `${state.device === 'tv' ? 'tv-naatu' : 'ph-naatu'} show s-${s}` + (state.speaking ? ' speaking' : '');
+    const hasHeard = o.querySelector('.heard').classList.contains('show');
+    o.className = `${state.device === 'tv' ? 'tv-naatu' : 'ph-naatu'} show s-${s}` + (state.speaking ? ' speaking' : '') + (hasHeard ? ' has-heard' : '');
+    const ts = o.querySelector('.try-say .ts-list'); if (ts) ts.innerHTML = tx().trySay.map((x) => `<span>${x}</span>`).join('');
     o.querySelector('.state-label').textContent = L().state[s] || '';
     const LW = state.lang === 'mr' ? { listening: 'नातू ऐकतोय…', followup: 'आणखी काही? बोला, मी ऐकतोय' } : { listening: 'नातू सुन रहा है…', followup: 'और कुछ? बोलिए, मैं सुन रहा हूँ' };
     o.querySelector('.listen-word').textContent = LW[s] || '';
@@ -169,6 +196,7 @@
   }
   function heard(text) {
     const h = D[state.device].overlay.querySelector('.heard');
+    D[state.device].overlay.classList.toggle('has-heard', !!text);
     if (!text) { h.classList.remove('show'); D[state.device].overlay.querySelector('.big-heard').classList.remove('show'); return; }
     h.textContent = `“${text}”`; h.classList.add('show');
     const b = D[state.device].overlay.querySelector('.big-heard');
@@ -210,9 +238,9 @@
     state.timers['confirm' + dev] = setTimeout(() => box.classList.remove('show'), 2400);
   }
   // support settings from the family page (Lloyds pattern)
-  const support = () => (window.NaatuOpts && NaatuOpts.on('support') && settings.support) || {};
+  const support = () => (settings.support && settings.support.on && settings.support) || {};
   function applySupport() { document.body.classList.toggle('big-captions', !!support().bigCaptions); }
-  window.addEventListener('naatu-opts', applySupport);
+
 
   // ---------------- speech out ----------------
   let voices = [];
@@ -283,6 +311,10 @@
       state.timers.silence = setTimeout(async () => { await speak(L().silence); goIdle(); }, 6000);
     } else if (state.mode === 'followup') {
       state.timers.silence = setTimeout(goIdle, 8000);
+    } else if (state.mode === 'record') {
+      state.timers.silence = setTimeout(async () => { stopRecording(); await speak(L().silence); goIdle(); }, 9000);
+    } else if (state.mode === 'reminder') {
+      state.timers.silence = setTimeout(goIdle, 12000);   // the card stays on screen until answered
     }
   }
 
@@ -322,6 +354,16 @@
     heard(r.heard);
     const t = L();
     if (state.mode === 'busy') return;
+    if (state.mode === 'record') return finishRecording(r);
+    if (state.mode === 'reminder') return answerReminder(r);
+    if (state.mode === 'choice' && state.callMissed) {
+      const raw = (r.heard || '').toLowerCase();
+      let pick = r.action === 'choose' ? r.index : -1;
+      if (/phir|fir se|dobara|again|फिर|दोबारा|पुन्हा|परत/.test(raw)) pick = 0;
+      if (/sandesh|message|msg|record|संदेश|मैसेज|रिकॉर्ड|निरोप/.test(raw)) pick = 1;
+      if (pick === 0 || pick === 1) return pickMissed(pick);
+    }
+    if (r.action === 'end' && activeCall()) { setNaatu('done'); endCall(activeCall(), true); await speak(tx().callEnded); return goIdle(); }
     if (state.mode === 'preview') {
       if (['cancel', 'no', 'end'].includes(r.action)) {
         clearTimer('preview'); setNaatu('listening'); await speak(t.cancel); followup();
@@ -435,6 +477,7 @@
     await speak(line);
     if (r.action === 'tv_off') { state.tvOn = false; showLayer('tv', 'home'); renderHome(); if (state.device === 'tv') { hideNaatu(); state.mode = 'idle'; return; } }
     setNaatu('done');
+    if (r.action === 'video_call') { setTimeout(() => { if (state.mode === 'busy') goIdle(); }, 1000); return; }   // get out of the way of the call
     setTimeout(() => { if (state.mode === 'busy') followup(); }, 900);
   }
 
@@ -516,17 +559,127 @@
       $('tvAppName').textContent = app.name; showLayer('tv', 'app');
     } else { $('phAppName').textContent = app.name; showLayer('phone', 'app'); }
   }
+  // ---------------- video calls (WhatsApp / FaceTime pattern) ----------------
+  const noAnswer = (c) => c.answers === false || (c.answers === undefined && c.id === 'riya');
+  const callEl = (dev) => $(dev === 'tv' ? 'tvCall' : 'phCall');
+  const activeCall = () => ['tv', 'phone'].find((dv) => D[dv].screen === 'call' && !callEl(dv).classList.contains('missed'));
   function startCall(dev, c) {
-    const p = dev === 'tv' ? 'tv' : 'ph';
-    $(p + 'CallPhoto').src = c.photo || ''; $(p + 'CallName').textContent = c.dev;
+    const p = dev === 'tv' ? 'tv' : 'ph'; const el = callEl(dev);
+    ['call' + dev, 'callT' + dev, 'callEnd' + dev].forEach(clearTimer);
+    state.callMissed = null;
+    el.classList.remove('connected', 'missed', 'recording');
+    $(p + 'CallPhoto').src = c.photo || ''; $(p + 'CallBg').src = c.photo || ''; $(p + 'CallName').textContent = c.dev;
+    $(p + 'CallStatus').textContent = tx().ringing;
+    el.dataset.contact = c.id;
     showLayer(dev, 'call');
-    clearTimer('call' + dev);
+    if (noAnswer(c)) { state.timers['call' + dev] = setTimeout(() => callMissed(dev, c), 7000); return; }
     state.timers['call' + dev] = setTimeout(() => {
       if (D[dev].screen !== 'call') return;
-      Store.addLog({ action: 'call_end', target: c.id, by: 'elder' });
-      showLayer(dev, 'home'); toast(dev, L().callEnd);
-    }, 25000);
+      el.classList.add('connected');
+      const t0 = Date.now();
+      const upd = () => { const sec = Math.floor((Date.now() - t0) / 1000); $(p + 'CallStatus').textContent = `${tx().connected} · ${String(Math.floor(sec / 60)).padStart(2, '0')}:${String(sec % 60).padStart(2, '0')}`; };
+      upd(); state.timers['callT' + dev] = setInterval(upd, 1000);
+      state.timers['callEnd' + dev] = setTimeout(() => { if (D[dev].screen === 'call') { endCall(dev, false); toast(dev, L().callEnd); } }, 30000);
+    }, 3500);
   }
+  function endCall(dev, byElder) {
+    const el = callEl(dev); const id = el.dataset.contact;
+    ['call' + dev, 'callEnd' + dev].forEach(clearTimer); clearInterval(state.timers['callT' + dev]);
+    el.classList.remove('connected', 'missed', 'recording');
+    Store.addLog({ action: 'call_end', target: id, by: 'elder' });
+    showLayer(dev, 'home');
+  }
+  async function callMissed(dev, c) {
+    if (D[dev].screen !== 'call') return;
+    const p = dev === 'tv' ? 'tv' : 'ph';
+    callEl(dev).classList.add('missed');
+    $(p + 'CallStatus').textContent = ''; $(p + 'CallMissed').textContent = tx().missedTitle(c.dev);
+    Store.addLog({ action: 'call_missed', target: c.id, by: 'elder' });
+    state.callMissed = { dev, c };
+    clearTimer('silence'); clearTimer('preview');
+    state.device = dev; state.mode = 'choice'; heard(''); setNaatu('listening'); duck(true);
+    await speak(tx().noAnswer(c.dev)); setNaatu('listening'); restartSilence();
+    state.timers['callEnd' + dev] = setTimeout(() => {
+      if (callEl(dev).classList.contains('missed') && !callEl(dev).classList.contains('recording')) { callEl(dev).classList.remove('missed'); state.callMissed = null; showLayer(dev, 'home'); }
+    }, 30000);
+  }
+  async function pickMissed(i) {
+    const m = state.callMissed; if (!m) return;
+    clearTimer('silence'); clearTimer('callEnd' + m.dev);
+    if (i === 0) { state.callMissed = null; return preview({ action: 'video_call', item: m.c, lang: state.lang, confidence: 1, heard: '' }, true); }
+    callEl(m.dev).classList.add('recording');
+    state.mode = 'busy'; setNaatu('doing');
+    await speak(tx().recordAsk(m.c.dev));
+    state.mode = 'record'; setNaatu('listening'); restartSilence();
+  }
+  function stopRecording() {
+    const m = state.callMissed; state.callMissed = null;
+    if (m) { callEl(m.dev).classList.remove('recording', 'missed'); showLayer(m.dev, 'home'); }
+    return m;
+  }
+  async function finishRecording(r) {
+    clearTimer('silence');
+    const m = stopRecording(); if (!m) return goIdle();
+    if (['cancel', 'end'].includes(r.action)) { setNaatu('done'); await speak(L().cancel); return goIdle(); }
+    Store.addLog({ action: 'voice_msg', target: m.c.id, by: 'elder', heard: r.heard || '' });
+    state.mode = 'busy'; setNaatu('done'); await speak(tx().msgSent(m.c.dev)); followup();
+  }
+  document.querySelectorAll('.call-ui .cm-btn').forEach((b) => b.addEventListener('click', () => pickMissed(+b.dataset.pick)));
+  document.querySelectorAll('.call-ui .cb.end').forEach((b) => b.addEventListener('click', () => {
+    const dev = b.closest('#tvCall') ? 'tv' : 'phone'; endCall(dev, true); toast(dev, L().callEnd);
+  }));
+
+  // ---------------- medicine reminders (Headspace / Flo pattern) ----------------
+  const fmtHour = (sTime) => { const [hh, mm] = sTime.split(':').map(Number); const h12 = ((hh + 11) % 12) + 1; return mm ? `${h12}:${String(mm).padStart(2, '0')}` : `${h12}`; };
+  const remLabel = (rm) => (state.lang === 'mr' ? rm.textMr || rm.text : rm.text);
+  function medCard(dev) { return (dev === 'tv' ? $('tvScreen') : $('phoneScreen')).querySelector('.med-card'); }
+  async function remind(rm) {
+    if (!rm || ['busy', 'preview', 'record'].includes(state.mode) || state.speaking) { state.timers.remRetry = setTimeout(() => remind(rm), 15000); return; }
+    clearTimer('silence'); clearTimer('preview');
+    state.device = defaultDevice(); state.rem = rm;
+    ['tv', 'phone'].forEach((dv) => medCard(dv).classList.remove('show'));
+    const card = medCard(state.device);
+    card.querySelector('.med-time').textContent = tx().medTime(fmtHour(rm.time));
+    card.querySelector('.med-text').textContent = remLabel(rm);
+    card.classList.add('show');
+    state.mode = 'busy'; heard(''); setNaatu('doing'); duck(true);
+    await speak(tx().remind(elder(), remLabel(rm), fmtHour(rm.time)));
+    state.mode = 'reminder'; setNaatu('listening'); restartSilence();
+  }
+  async function medAnswer(taken) {
+    const rm = state.rem; if (!rm) return;
+    state.rem = null; clearTimer('silence');
+    ['tv', 'phone'].forEach((dv) => medCard(dv).classList.remove('show'));
+    if (state.mode === 'idle') { state.device = defaultDevice(); setNaatu('done'); }
+    Store.addLog({ action: taken ? 'med_taken' : 'med_later', by: 'elder', label: rm.text });
+    state.mode = 'busy'; setNaatu('done');
+    await speak(taken ? tx().medTaken : tx().medLater);
+    if (!taken) state.timers.snooze = setTimeout(() => remind(rm), 10 * 60 * 1000);
+    followup();
+  }
+  async function answerReminder(r) {
+    const raw = (r.heard || '').toLowerCase();
+    if (r.action === 'yes' || /ho gay|hogay|le li|leli|kha li|khali|zhala|jhala|ghetl|done|हो गया|हो गई|ले ली|खा ली|झाल|घेतल/.test(raw)) return medAnswer(true);
+    if (r.action === 'no' || /baad|bad me|later|thodi der|nantar|बाद|थोड़ी देर|नंतर/.test(raw)) return medAnswer(false);
+    if (['cancel', 'end'].includes(r.action)) return medAnswer(false);
+    setNaatu('listening'); await speak(tx().remind(elder(), remLabel(state.rem), fmtHour(state.rem.time))); setNaatu('listening'); restartSilence();
+  }
+  document.querySelectorAll('.med-card .med-btn').forEach((b) => b.addEventListener('click', () => medAnswer(b.classList.contains('done'))));
+  const firedToday = new Set();
+  function checkReminders(now) {
+    const key = now.toDateString() + ' ' + String(now.getHours()).padStart(2, '0') + ':' + String(now.getMinutes()).padStart(2, '0');
+    (settings.reminders || []).forEach((rm) => {
+      const k = now.toDateString() + ' ' + rm.time;
+      if (k === key && !firedToday.has(k) && $('start').hidden) { firedToday.add(k); remind(rm); }
+    });
+  }
+  function nextReminder() {
+    const now = new Date(); const mins = now.getHours() * 60 + now.getMinutes();
+    const toMin = (x) => { const [hh, mm] = x.split(':').map(Number); return hh * 60 + mm; };
+    const list = (settings.reminders || []).slice().sort((a, b) => toMin(a.time) - toMin(b.time));
+    return list.slice().reverse().find((rm) => toMin(rm.time) <= mins) || list[0];
+  }
+
   function showPhotos(dev) {
     if (dev === 'phone') { $('phAppName').textContent = '🖼️ Photos'; showLayer('phone', 'app'); return; }
     const g = $('tvPhotoGrid'); g.innerHTML = '';
@@ -569,6 +722,7 @@
     const tm = now.toLocaleTimeString('en-IN', { hour: 'numeric', minute: '2-digit', hour12: true });
     $('tvClock').textContent = tm; $('phClock').textContent = tm.replace(/\s?(am|pm)/i, '');
     $('phBigClock').textContent = tm.replace(/\s?(am|pm)/i, '');
+    checkReminders(now);
     $('phDate').textContent = now.toLocaleDateString(settings.language.startsWith('mr') ? 'mr-IN' : 'hi-IN', { weekday: 'long', day: 'numeric', month: 'long' });
   }
 
@@ -587,8 +741,11 @@
   const samples = ['Naatu', 'Naatu, Ramayan laga do', 'नातू, कल वाला लता जी का गाना लगाओ', 'Naatu, Lata ji ka gaana lagao', '2',
     'Naatu, YouTube kholo', 'Naatu, phone pe WhatsApp kholo', 'Naatu, Advait ko video call karo', 'Naatu, bedroom ki light jalao',
     'Naatu, pankha band karo', 'Naatu, AC chalu karo', 'Naatu, torch jalao', 'Naatu, darwaza kholo', 'haan', 'Naatu, dawai ka time ho gaya?',
-    'Naatu, TV band karo', 'Naatu, TV chalu karo', 'नातू, कालचं गाणं लाव', 'Naatu madad', 'ruko', 'bas'];
+    'Naatu, TV band karo', 'Naatu, Riya ko video call karo', 'फिर से', 'sandesh bhejo', 'Riya, khana kha liya, shaam ko phone karna', 'ho gaya', 'baad mein', 'Naatu, TV chalu karo', 'नातू, कालचं गाणं लाव', 'Naatu madad', 'ruko', 'bas'];
   const box = document.querySelector('.dev-samples');
+  [['⏰ Medicine reminder (demo)', () => remind(nextReminder())]].forEach(([label, fn]) => {
+    const b = document.createElement('button'); b.type = 'button'; b.textContent = label; b.className = 'demo'; b.addEventListener('click', fn); box.appendChild(b);
+  });
   samples.forEach((s) => { const b = document.createElement('button'); b.type = 'button'; b.textContent = s; b.addEventListener('click', () => onHeard(s)); box.appendChild(b); });
   $('devForm').addEventListener('submit', (e) => { e.preventDefault(); const v = $('devInput').value.trim(); if (!v) return; $('devInput').value = ''; onHeard(v); });
   $('langSel').value = settings.language;

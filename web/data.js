@@ -31,7 +31,7 @@ const DEFAULT_SETTINGS = {
   contacts: [
     { id: 'advait', name: 'Advait', dev: 'अद्वैत', relation: 'पोता', aliases: ['advait', 'adwait', 'advaith', 'अद्वैत', 'अद्वेत', 'अदवैत'], photo: svgAvatar('A', '#e2643a') },
     { id: 'mummy', name: 'Mummy', dev: 'मम्मी', relation: 'बेटी', aliases: ['mummy', 'mumy', 'मम्मी', 'aai', 'आई', 'beti', 'बेटी'], photo: svgAvatar('M', '#7a5cc4') },
-    { id: 'riya', name: 'Riya', dev: 'रिया', relation: 'पोती', aliases: ['riya', 'ria', 'रिया', 'रिया'], photo: svgAvatar('R', '#2f8f6a') }
+    { id: 'riya', name: 'Riya', dev: 'रिया', relation: 'पोती', answers: false, aliases: ['riya', 'ria', 'रिया', 'रिया'], photo: svgAvatar('R', '#2f8f6a') }
   ],
   songs: [
     { id: 'lagjagale', title: 'Lag Ja Gale', dev: 'लग जा गले', singer: 'lata', aliases: ['lag ja gale', 'lag jaa gale', 'lagja gale', 'लग जा गले', 'लगजा गले'], youtube: '' },

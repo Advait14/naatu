@@ -24,7 +24,7 @@
   <header class="top">
     <div class="brand"><b>Naatu</b> <span>· घर पे है</span></div>
     <div class="hint" id="hint">बोलिए <b>“Naatu”</b> · या रिमोट / फ़ोन का 🎙️ दबाइए</div>
-    <div class="top-right" data-opt-slot>
+    <div class="top-right">
       <span id="listenDot" class="listen-dot" title="Listening in the background"></span>
       <a href="/family" target="_blank">Family page ↗</a>
     </div>
@@ -33,7 +33,7 @@
   <main class="sim">
     <!-- ================= SMART TV ================= -->
     <section class="tv-col">
-      <div class="label">📺 Smart TV · Living room <span class="tv-connected" data-opt="connected" hidden><i></i> Connected</span></div>
+      <div class="label">📺 Smart TV · Living room</div>
       <div class="tv-frame">
         <div id="tvScreen" class="tv-screen">
           <!-- TV launcher (normal TV home, no Naatu) -->
@@ -51,13 +51,9 @@
               <div class="tv-app" style="--c:#3b3b3b">Live TV</div>
               <div class="tv-app" style="--c:#3b3b3b">Settings</div>
             </div>
-            <div class="tv-row-title" data-opt-off="guide">Recommended</div>
-            <div class="tv-apps small" data-opt-off="guide">
+            <div class="tv-row-title">Recommended</div>
+            <div class="tv-apps small">
               <div class="tv-tile">Bigg Boss</div><div class="tv-tile">IPL Highlights</div><div class="tv-tile">Kaun Banega…</div><div class="tv-tile">Cooking</div><div class="tv-tile">Movies</div>
-            </div>
-            <div class="try-guide tv-guide" data-opt="guide" hidden>
-              <div class="tg-title">🎙️ बोलकर देखिए</div>
-              <div class="tg-list"><span>“नातू, रामायण लगाओ”</span><span>“नातू, अद्वैत को वीडियो कॉल करो”</span><span>“नातू, बत्ती जलाओ”</span><span>“नातू, दवाई का टाइम हो गया?”</span><span>“नातू, मदद”</span><span>“नातू, आवाज़ बढ़ाओ”</span></div>
             </div>
           </div>
           <!-- Playing a song or show -->
@@ -72,7 +68,19 @@
           <!-- Family photos -->
           <div id="tvPhotos" class="tv-layer"><div id="tvPhotoGrid" class="photo-grid"></div></div>
           <!-- Video call on TV -->
-          <div id="tvCall" class="tv-layer"><div class="call-wrap"><img id="tvCallPhoto" class="call-photo" alt=""><div id="tvCallName" class="call-name"></div><div class="call-status">वीडियो कॉल लग रहा है…</div><div class="mock-note">Prototype: mock call</div></div></div>
+          <div id="tvCall" class="tv-layer call-ui">
+            <div class="call-bg"><img id="tvCallBg" alt=""></div>
+            <div class="call-top"><div id="tvCallName" class="call-name"></div><div id="tvCallStatus" class="call-status"></div></div>
+            <img id="tvCallPhoto" class="call-photo" alt="">
+            <div class="call-self">आप</div>
+            <div class="call-missed">
+              <div class="cm-title" id="tvCallMissed"></div>
+              <div class="cm-actions"><button type="button" class="cm-btn again" data-pick="0"><span class="num">1</span>📞 फिर से कॉल करें</button><button type="button" class="cm-btn msg" data-pick="1"><span class="num">2</span>🎙️ आवाज़ संदेश भेजें</button></div>
+            </div>
+            <div class="call-rec"><span class="rec-dot"></span> रिकॉर्ड हो रहा है… बोलिए</div>
+            <div class="call-bar"><span class="cb"><i>🎙️</i>म्यूट</span><span class="cb"><i>🔊</i>स्पीकर</span><button type="button" class="cb end"><i>📞</i>बंद करें</button></div>
+            <div class="call-hint">बंद करने के लिए बोलिए “नातू, बस”</div>
+          </div>
           <!-- Choices -->
           <div id="tvChoices" class="tv-layer choices"><div class="choice-title"></div><div class="choice-grid"></div></div>
           <!-- TV off -->
@@ -86,6 +94,8 @@
             <button type="button" class="cc-btn" title="Captions on/off">CC</button>
             <div class="naatu-char"></div>
           </div>
+          <div class="med-card"><div class="med-ic">💊</div><div class="med-time"></div><div class="med-text"></div>
+            <div class="med-actions"><button type="button" class="med-btn done">✓ “हो गया”</button><button type="button" class="med-btn later">⏰ “बाद में”</button></div></div>
           <div class="big-confirm"><div class="bc-icon"></div><div class="bc-text"></div></div>
           <div class="toast" hidden></div>
         </div>
@@ -128,18 +138,26 @@
               <div class="ph-app" style="--c:#3b6db3"><i>🧮</i>Calculator</div>
               <div class="ph-app" style="--c:#8a4bb8"><i>🎵</i>Music</div>
             </div>
-            <div class="try-guide ph-guide" data-opt="guide" hidden>
-              <div class="tg-title">🎙️ बोलकर देखिए</div>
-              <div class="tg-list"><span>“नातू, WhatsApp खोलो”</span><span>“नातू, टॉर्च जलाओ”</span><span>“नातू, मम्मी को कॉल करो”</span></div>
-            </div>
-            <div class="ph-dock-hint" data-opt-off="guide">Naatu runs in the background · say “Naatu”</div>
+            <div class="ph-dock-hint">Naatu runs in the background · say “Naatu”</div>
           </div>
           <!-- Generic app -->
           <div id="phApp" class="ph-layer"><div class="ph-appbar" id="phAppName"></div><div class="ph-appbody"><div></div><div></div><div></div><div></div></div><div class="mock-note">Opened by voice</div></div>
           <!-- Camera -->
           <div id="phCamera" class="ph-layer ph-camera"><div class="viewfinder"></div><div class="shutter"></div></div>
           <!-- Call -->
-          <div id="phCall" class="ph-layer"><div class="call-wrap"><img id="phCallPhoto" class="call-photo" alt=""><div id="phCallName" class="call-name"></div><div class="call-status">WhatsApp वीडियो कॉल…</div><div class="mock-note">Prototype: mock call</div></div></div>
+          <div id="phCall" class="ph-layer call-ui">
+            <div class="call-bg"><img id="phCallBg" alt=""></div>
+            <div class="call-top"><div id="phCallName" class="call-name"></div><div id="phCallStatus" class="call-status"></div></div>
+            <img id="phCallPhoto" class="call-photo" alt="">
+            <div class="call-self">आप</div>
+            <div class="call-missed">
+              <div class="cm-title" id="phCallMissed"></div>
+              <div class="cm-actions"><button type="button" class="cm-btn again" data-pick="0"><span class="num">1</span>📞 फिर से कॉल करें</button><button type="button" class="cm-btn msg" data-pick="1"><span class="num">2</span>🎙️ आवाज़ संदेश भेजें</button></div>
+            </div>
+            <div class="call-rec"><span class="rec-dot"></span> रिकॉर्ड हो रहा है… बोलिए</div>
+            <div class="call-bar"><span class="cb"><i>🎙️</i>म्यूट</span><span class="cb"><i>🔊</i>स्पीकर</span><button type="button" class="cb end"><i>📞</i>बंद करें</button></div>
+            <div class="call-hint">बंद करने के लिए बोलिए “नातू, बस”</div>
+          </div>
           <!-- Player on phone -->
           <div id="phPlayer" class="ph-layer"><div id="phPlayerFrame" class="player-frame"></div><div class="ph-player-title" id="phPlayerTitle"></div></div>
           <!-- Choices -->
@@ -154,10 +172,14 @@
             <div class="big-heard"></div>
             <div class="orb"><div class="naatu-char"></div></div>
             <div class="pulse-dots"><i></i><i></i><i></i><i></i><i></i></div>
+            <div class="wave"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
             <div class="listen-word"></div>
+            <div class="try-say"><div class="ts-title">ऐसे बोलिए</div><div class="ts-list"></div></div>
             <div class="heard"></div>
             <div class="caption"></div>
           </div>
+          <div class="med-card"><div class="med-ic">💊</div><div class="med-time"></div><div class="med-text"></div>
+            <div class="med-actions"><button type="button" class="med-btn done">✓ “हो गया”</button><button type="button" class="med-btn later">⏰ “बाद में”</button></div></div>
           <div class="big-confirm"><div class="bc-icon"></div><div class="bc-text"></div></div>
           <div class="toast" hidden></div>
         </div>
@@ -178,7 +200,6 @@
 
   <script src="data.js"></script>
   <script src="intents.js"></script>
-  <script src="options.js"></script>
   <script src="sim.js"></script>
 </body>
 </html>

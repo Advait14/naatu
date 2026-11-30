@@ -38,6 +38,9 @@ No API keys, no `.env` file, no backend. `.env.example` lists the only setting, 
 | "Dawai ka time ho gaya?" | Answers from the reminders the family set |
 | "Aaj kaunsa din hai?" | Tells the day and date |
 | "Naatu, madad" | Alerts the family page |
+| "Riya ko video call karo" | Riya doesn't pick up (demo), so Naatu asks: "फिर से कॉल करूँ, या आवाज़ संदेश भेज दूँ?" Say "फिर से" or "संदेश भेजो", then speak the message |
+| "Naatu, bas" (during a call) | Hangs up |
+| "Ho gaya" / "baad mein" | Answers a medicine reminder. At each time the family set, Naatu appears by itself with a reminder card |
 | "YouTube kholo" / "phone pe WhatsApp kholo" | Opens the app on the TV or the phone |
 | "Bedroom ki light jalao" / "pankha band karo" / "AC chalu karo" | Controls lights by room, the fan and the AC |
 | "Torch jalao" | Turns on the phone's torch |
@@ -47,8 +50,6 @@ No API keys, no `.env` file, no backend. `.env.example` lists the only setting, 
 | "नातू कालचं गाणं लाव" | Marathi works too, and Naatu replies in Marathi |
 
 You can also wake Naatu with the TV remote's 🎙️ (or **spacebar**) or the phone's side button (or **P**).
-
-**Design options:** the 🎨 button (top right) switches on optional UI patterns taken from real apps on Mobbin (Google, Alexa, IKEA Home smart, Meta AI and others). All are off by default. `?opts=all` or `?opts=glow,dots` turns on a set from the URL.
 
 **No microphone, or a browser other than Chrome?** Press **D** to open the testing panel and type phrases. It's for judges and developers only. The grandparent never types.
 
@@ -70,6 +71,20 @@ mic -> Chrome speech recognition (hi-IN / mr-IN) -> wake word "Naatu"
 - **Memory:** an activity log in the browser resolves "kal wala gaana" and "subah jisne phone kiya".
 - **Family side (`/family`):** set favourites, YouTube links, medicine reminders and contacts. See "Ajoba started his day at 7:40", get "Naatu, madad" alerts, and switch lights or lock the door remotely. Every remote action is **announced aloud on the TV**, so nothing happens behind the grandparent's back.
 
+## Design references (Mobbin)
+
+The UI patterns were chosen from real apps on Mobbin (iOS):
+
+- **Listening:** edge glow (Google), warm "नातू सुन रहा है…" line (5 Minute Journal), what you said in big text (YouTube Music), pulse dots on the TV (WhatsApp Meta AI), phone sheet with "ऐसे बोलिए" examples and a waveform (Shopee voice search)
+- **Conversation:** "और कुछ? बोलिए" follow-up prompt (Google Search Live), CC captions button (Pi)
+- **Home:** big glowing confirmation after an action (Amazon Alexa)
+- **Choices:** big picture tiles (Finch)
+- **Calls:** ringing → connected screen with a big red end button (WhatsApp, FaceTime), "didn't pick up → call again / voice message" (FaceTime)
+- **Medicine:** gentle reminder card with "हो गया" / "बाद में" (Headspace, Flo)
+- **Family page:** routines (IKEA Home smart scenes), "Does Ajoba need extra support?" → bigger captions, slower voice (Lloyds)
+
+Testing panel (D) has a "⏰ Medicine reminder (demo)" button so you don't have to wait for the set time.
+
 ## Files
 
 ```
@@ -79,7 +94,6 @@ web/tv.html      full-screen TV mode (web/app.js)
 web/intents.js   intent engine (Hindi, Marathi, English, mixed)
 web/data.js      default family data, browser storage, demo memory
 web/family.html  family page
-web/options.js   design options panel (optional UI patterns, off by default)
 tests/           node tests/intents.test.js  (42 phrases)
 Dockerfile, docker-compose.yml, nginx.conf
 ```
@@ -89,4 +103,5 @@ Dockerfile, docker-compose.yml, nginx.conf
 - Speech recognition and voices come from Chrome's built-in Web Speech API. They need Chrome and an internet connection. The production plan is Sarvam or AI4Bharat models for Indian languages.
 - The TV, phone, apps, lights, fan, AC, door lock and video call are simulated on screen. Real devices would connect through Home Assistant or Matter.
 - Songs and shows play from YouTube only when the family adds a link. Otherwise a prototype player is shown.
+- Voice messages are saved as text (Chrome's transcript) and read aloud on the family page. A real version would send the audio.
 - The family page talks to the TV through browser storage, so open both in the same browser. A real version needs a small sync server.

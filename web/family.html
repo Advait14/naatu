@@ -32,16 +32,6 @@
     .note { color:var(--dim); font-size:14px; }
     [hidden] { display:none !important; }
     header { display:flex; justify-content:space-between; align-items:flex-start; gap:12px; flex-wrap:wrap; }
-    .opt-open { font-size:14px; padding:6px 12px; border-radius:999px; border:1px solid var(--line); background:#fff; cursor:pointer; }
-    .opt-panel { position:fixed; top:0; right:0; bottom:0; width:min(400px,100vw); z-index:70; overflow-y:auto; background:#fffaf3; padding:16px 18px 24px; box-shadow:-10px 0 40px rgba(0,0,0,.25); }
-    .opt-head { display:flex; justify-content:space-between; align-items:center; font-size:20px; }
-    .opt-x { border:0; background:transparent; font-size:20px; width:40px; height:40px; padding:0; }
-    .opt-note { font-size:14px; color:var(--dim); margin:4px 0 10px; }
-    .opt-bulk { display:flex; gap:6px; flex-wrap:wrap; } .opt-bulk button { font-size:13px; padding:6px 10px; }
-    .opt-group { font-size:12px; text-transform:uppercase; letter-spacing:.6px; color:#a0602a; margin:16px 0 4px; font-weight:700; }
-    .opt-row { display:flex; gap:10px; align-items:flex-start; padding:8px 0; border-bottom:1px solid #f0e6da; cursor:pointer; color:var(--text); font-size:15px; margin:0; }
-    .opt-row input { width:20px; height:20px; margin-top:2px; accent-color:var(--accent); flex:none; }
-    .opt-name { display:block; font-weight:600; } .opt-src { font-size:13px; color:#b8552c; } .opt-msg { font-size:13px; color:var(--good); word-break:break-all; }
     .routine { display:flex; align-items:center; gap:14px; padding:12px 14px; border-radius:12px; background:#fdf1dc; margin-bottom:10px; flex-wrap:wrap; }
     .routine.night { background:#e6e9f5; }
     .routine .ic { font-size:30px; } .routine .rt { flex:1; min-width:200px; } .routine b { font-size:18px; display:block; } .routine span { color:var(--dim); font-size:14px; }
@@ -58,7 +48,6 @@
   <header>
     <div><h1>Naatu · Family</h1>
     <p>For grandchildren and children: set up Naatu from anywhere, and see how the day is going at home.</p></div>
-    <div data-opt-slot></div>
   </header>
   <main>
     <section>
@@ -79,7 +68,7 @@
       </div>
     </section>
 
-    <section data-opt="support" hidden>
+    <section>
       <h2>Extra support</h2>
       <div class="support-q" id="supportAsk">
         <div class="ic">🤝</div>
@@ -96,7 +85,7 @@
       <p class="note" id="supportDone" hidden>No extra support. <a href="#" id="supChange">Change</a></p>
     </section>
 
-    <section data-opt="routines" hidden>
+    <section>
       <h2>Routines</h2>
       <p class="note">One tap runs several things at home. Naatu announces each routine aloud on the TV.</p>
       <div class="routine"><div class="ic">🌅</div><div class="rt"><b>Rise and shine · 7:00 am daily</b><span>Hall light on · सुखकर्ता आरती on the TV</span></div><button class="primary" data-act="routine_morning">Run now</button></div>
@@ -148,15 +137,15 @@
   </main>
 
   <script src="data.js"></script>
-  <script src="options.js"></script>
   <script>
   (() => {
     const $ = (id) => document.getElementById(id);
     let s = Store.load();
     const labels = { play_song:'played', play_show:'watched', video_call:'video-called', call_in:'got a call from', call_end:'ended a call with',
-      lights_on:'switched the light on', lights_off:'switched the light off', lock_door:'locked the door', routine_morning:'ran the Rise and shine routine', routine_night:'ran the Good night routine', unlock_door:'unlocked the door',
+      lights_on:'switched the light on', lights_off:'switched the light off', lock_door:'locked the door', routine_morning:'ran the Rise and shine routine', routine_night:'ran the Good night routine', med_taken:'took', med_later:'postponed', voice_msg:'sent a voice message to', call_missed:'tried calling (no answer)', unlock_door:'unlocked the door',
       volume_up:'turned the volume up', volume_down:'turned the volume down', show_photos:'looked at family photos', help:'asked for help' };
     const nameOf = (id) => { const all = [...s.songs, ...s.shows, ...s.contacts]; const x = all.find((i) => i.id === id); return x ? (x.title || x.name) : ''; };
+    const esc = (x) => String(x).replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
     const fmtTime = (d) => d.toLocaleTimeString('en-IN', { hour:'numeric', minute:'2-digit', hour12:true });
 
     function renderStatus() {
@@ -171,7 +160,7 @@
       const c = $('clearAlert'); if (c) c.onclick = () => { localStorage.removeItem('naatu_alert'); renderStatus(); };
       $('log').innerHTML = log.slice().reverse().slice(0, 40).map((e) => {
         const d = new Date(e.t); const who = e.by === 'family' ? (e.who || 'Family') : s.elderName;
-        return `<div>${d.toLocaleDateString('en-IN', { day:'numeric', month:'short' })} ${fmtTime(d)} · ${who} ${labels[e.action] || e.action} ${nameOf(e.target)}</div>`;
+        return `<div>${d.toLocaleDateString('en-IN', { day:'numeric', month:'short' })} ${fmtTime(d)} · ${who} ${labels[e.action] || e.action} ${nameOf(e.target) || (e.label || '')}${e.action === 'voice_msg' && e.heard ? ` <i>“${esc(e.heard)}”</i> <button class="play-msg" data-msg="${esc(e.heard)}">▶ Play</button>` : ''}</div>`;
       }).join('');
     }
 
@@ -205,6 +194,10 @@
       localStorage.setItem('naatu_remote', JSON.stringify(msg));
       Store.addLog({ action: msg.action, by: 'family', who: msg.who });
       renderStatus();
+    });
+    $('log').addEventListener('click', (ev) => {
+      const b = ev.target.closest('.play-msg'); if (!b || !window.speechSynthesis) return;
+      const u = new SpeechSynthesisUtterance(b.dataset.msg); u.lang = 'hi-IN'; u.rate = 0.9; speechSynthesis.cancel(); speechSynthesis.speak(u);
     });
     window.addEventListener('storage', renderStatus);
     // extra support (Lloyds pattern)

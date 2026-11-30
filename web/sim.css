@@ -397,3 +397,38 @@ a { color: var(--accent); }
 #phCall.missed .call-photo, #phCall.recording .call-photo { top: 32%; width: 110px; height: 110px; }
 #phCall .call-missed { bottom: auto; top: 44%; } #phCall .call-rec { bottom: auto; top: 46%; }
 .in-call .tv-naatu .pulse-dots { display: none; }
+
+/* Photo from the family (Alexa "send photos", Retro share card) */
+.gift { background: #0c0906; }
+.gift img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: contain; background: radial-gradient(circle at 50% 40%, #2a1f16, #0c0906); }
+.gift-card { position: absolute; left: 3cqw; top: 3cqw; max-width: 60%; background: rgba(255,248,238,.95); color: #2a1d14; border-radius: 1.6cqw; padding: 1.2cqw 2cqw; box-shadow: 0 1cqw 3cqw rgba(0,0,0,.5); }
+.gift-from { font-size: 2.6cqw; font-weight: 700; } .gift-note { font-size: 2cqw; color: #6b5646; margin-top: .3cqw; }
+
+/* Help countdown (Citizen SOS / Oura countdown ring) */
+.help-card { position: absolute; z-index: 9; display: none; text-align: center; color: #fff; background: rgba(150, 24, 24, .94); box-shadow: 0 20px 60px rgba(0,0,0,.6); }
+.help-card.show { display: block; animation: medin .4s ease; }
+.help-card.ack { background: rgba(32, 120, 80, .95); }
+.help-ring { position: relative; margin: 0 auto; }
+.help-ring svg { width: 100%; height: 100%; transform: rotate(-90deg); }
+.help-ring circle { fill: none; stroke-width: 10; } .help-ring .track { stroke: rgba(255,255,255,.2); }
+.help-ring .prog { stroke: #fff; stroke-linecap: round; transition: stroke-dashoffset .5s linear; }
+.help-sec { position: absolute; inset: 0; display: grid; place-items: center; font-weight: 700; }
+.help-card.ack .help-ring { display: none; }
+.help-title { font-weight: 700; } .help-sub { opacity: .9; }
+.tv-screen .help-card { left: 50%; top: 8%; transform: translateX(-50%); width: 46cqw; border-radius: 2cqw; padding: 2cqw; }
+.tv-screen .help-ring { width: 11cqw; height: 11cqw; } .tv-screen .help-sec { font-size: 4cqw; }
+.tv-screen .help-title { font-size: 3.4cqw; margin-top: .8cqw; } .tv-screen .help-sub { font-size: 1.8cqw; }
+.phone-screen .help-card { left: 14px; right: 14px; top: 64px; border-radius: 26px; padding: 18px; }
+.phone-screen .help-ring { width: 90px; height: 90px; } .phone-screen .help-sec { font-size: 30px; }
+.phone-screen .help-title { font-size: 26px; margin-top: 8px; } .phone-screen .help-sub { font-size: 15px; }
+
+/* Far view (Nest ultrasound sensing): only what matters, very large */
+.tv-ambient { position: absolute; inset: 0; z-index: 4; display: grid; place-content: center; justify-items: center; text-align: center; opacity: 0; pointer-events: none; transition: opacity .8s ease;
+  background: radial-gradient(circle at 50% 35%, #2b2016, #0b0806 75%); }
+.tv-screen.ambient .tv-ambient { opacity: 1; }
+.amb-time { font-size: 16cqw; font-weight: 700; line-height: 1; letter-spacing: -.2cqw; }
+.amb-date { font-size: 3cqw; color: var(--dim); margin-top: .6cqw; }
+.amb-card { margin-top: 3cqw; font-size: 3.4cqw; font-weight: 600; background: rgba(242,163,58,.16); border: .2cqw solid rgba(242,163,58,.5); border-radius: 999px; padding: .8cqw 3cqw; }
+.amb-hint { margin-top: 3cqw; font-size: 1.8cqw; color: var(--dim); }
+.tv-screen:has(.help-card.show) .big-heard, .phone-screen:has(.help-card.show) .big-heard { display: none !important; }
+.tv-screen .help-card { top: 6%; }

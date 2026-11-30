@@ -40,6 +40,10 @@ No API keys, no `.env` file, no backend. `.env.example` lists the only setting, 
 | "Naatu, madad" | Alerts the family page |
 | "Riya ko video call karo" | Riya doesn't pick up (demo), so Naatu asks: "फिर से कॉल करूँ, या आवाज़ संदेश भेज दूँ?" Say "फिर से" or "संदेश भेजो", then speak the message |
 | "Naatu, bas" (during a call) | Hangs up |
+| "Naatu, so raha hoon" / "good night" | Good night routine: lights, fan and AC off, door locked, one big confirmation |
+| "Naatu, good morning" | Morning routine: hall light on, सुखकर्ता आरती on the TV |
+| "Naatu, sab band karo" / "saari lights jalao" | Switches many devices at once |
+| "Haan" (after a family photo arrives) | Naatu asks "अद्वैत को वीडियो कॉल करूँ?" and calls |
 | "Ho gaya" / "baad mein" | Answers a medicine reminder. At each time the family set, Naatu appears by itself with a reminder card |
 | "YouTube kholo" / "phone pe WhatsApp kholo" | Opens the app on the TV or the phone |
 | "Bedroom ki light jalao" / "pankha band karo" / "AC chalu karo" | Controls lights by room, the fan and the AC |
@@ -69,7 +73,9 @@ mic -> Chrome speech recognition (hi-IN / mr-IN) -> wake word "Naatu"
 - **When unsure:** Naatu asks one short choice question. After two failed tries it shows four big picture cards ("नंबर बोलिए"). It never says "I didn't understand".
 - **TV noise:** in idle, Naatu only reacts to its wake word, so TV dialogue is ignored. Media volume drops while it listens, and it ignores audio for 1 s after it speaks.
 - **Memory:** an activity log in the browser resolves "kal wala gaana" and "subah jisne phone kiya".
-- **Family side (`/family`):** set favourites, YouTube links, medicine reminders and contacts. See "Ajoba started his day at 7:40", get "Naatu, madad" alerts, and switch lights or lock the door remotely. Every remote action is **announced aloud on the TV**, so nothing happens behind the grandparent's back.
+- **Family side (`/family`):** Today's brief (one-glance summary of the day), a no-activity alert with "Ask Naatu to check on him", send a photo to the TV, routines, extra-support setup, and help alerts that show a countdown at home: if nobody marks the alert as seen within 30 s, Naatu video-calls the next family member.
+- **Far view on the TV:** after a minute of no use the TV shows a huge clock and the next medicine (like Nest Hub's distance sensing). Saying "Naatu" brings everything back.
+- **Family page details:** set favourites, YouTube links, medicine reminders and contacts. See "Ajoba started his day at 7:40", get "Naatu, madad" alerts, and switch lights or lock the door remotely. Every remote action is **announced aloud on the TV**, so nothing happens behind the grandparent's back.
 
 ## Design references (Mobbin)
 
@@ -83,7 +89,9 @@ The UI patterns were chosen from real apps on Mobbin (iOS):
 - **Medicine:** gentle reminder card with "हो गया" / "बाद में" (Headspace, Flo)
 - **Family page:** routines (IKEA Home smart scenes), "Does Ajoba need extra support?" → bigger captions, slower voice (Lloyds)
 
-Testing panel (D) has a "⏰ Medicine reminder (demo)" button so you don't have to wait for the set time.
+Testing panel (D) has demo buttons: "⏰ Medicine reminder", "🧍 Step away from TV" (far view) and "🚶 Walk closer".
+
+Also from Google Home, Alexa and Apple Home: daily brief (Google Home Brief), no-activity alert and check-in (Alexa Together), spoken routines and Night mode (Alexa), many devices in one command (Google Ask Home), photos sent to the TV (Alexa), help escalation (Apple Help Message, Alexa Emergency Assist), far view (Nest ultrasound sensing). Full evidence, decision log and state matrix: [docs/design-notes.md](docs/design-notes.md).
 
 ## Files
 
@@ -94,7 +102,8 @@ web/tv.html      full-screen TV mode (web/app.js)
 web/intents.js   intent engine (Hindi, Marathi, English, mixed)
 web/data.js      default family data, browser storage, demo memory
 web/family.html  family page
-tests/           node tests/intents.test.js  (42 phrases)
+tests/           node tests/intents.test.js  (53 phrases)
+docs/            design notes: evidence, decision log, state matrix
 Dockerfile, docker-compose.yml, nginx.conf
 ```
 
@@ -103,5 +112,6 @@ Dockerfile, docker-compose.yml, nginx.conf
 - Speech recognition and voices come from Chrome's built-in Web Speech API. They need Chrome and an internet connection. The production plan is Sarvam or AI4Bharat models for Indian languages.
 - The TV, phone, apps, lights, fan, AC, door lock and video call are simulated on screen. Real devices would connect through Home Assistant or Matter.
 - Songs and shows play from YouTube only when the family adds a link. Otherwise a prototype player is shown.
+- Help escalation waits 30 seconds in the demo; a real setting would be about 2 minutes. The far view is triggered by idle time or the testing panel, not a real distance sensor.
 - Voice messages are saved as text (Chrome's transcript) and read aloud on the family page. A real version would send the audio.
 - The family page talks to the TV through browser storage, so open both in the same browser. A real version needs a small sync server.

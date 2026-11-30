@@ -69,7 +69,11 @@ const Intents = (() => {
     med: N(['dawai', 'dawa', 'davai', 'davaa', 'goli', 'medicine', 'aushadh', 'tablet', 'दवाई', 'दवा', 'गोली', 'औषध', 'गोळी', 'टैबलेट']),
     time: N(['kitne baje', 'kitna baja', 'time kya', 'kiti vajle', 'किती वाजले', 'कितने बजे', 'कितना बजा', 'टाइम क्या', 'समय क्या', 'क्या समय']),
     date: N(['kaunsa din', 'konsa din', 'kaun sa din', 'aaj kya din', 'tarikh', 'kaunsa vaar', 'konta vaar', 'कौनसा दिन', 'कौन सा दिन', 'कोनसा दिन', 'कोनसा वार', 'तारीख', 'कोणता वार', 'कोणता दिवस', 'दिनांक', 'आज क्या है', 'कौनसी तारीख']),
-    greet: N(['kaise ho', 'kaisa hai', 'kasa aahes', 'kasa ahes', 'namaste', 'namaskar', 'good morning', 'कैसे हो', 'कैसा है', 'कसा आहेस', 'नमस्ते', 'नमस्कार', 'राम राम', 'ram ram', 'सुप्रभात']),
+    greet: N(['kaise ho', 'kaisa hai', 'kasa aahes', 'kasa ahes', 'namaste', 'namaskar', 'कैसे हो', 'कैसा है', 'कसा आहेस', 'नमस्ते', 'नमस्कार', 'राम राम', 'ram ram']),
+    // routines spoken by the elder (Alexa 'When anyone says…'), and 'sab' for many devices at once (Google Ask Home)
+    night: N(['so raha', 'so rahi', 'sone ja', 'sone jaa', 'good night', 'goodnight', 'shubh ratri', 'shubhratri', 'सो रहा', 'सो रही', 'सोने जा', 'गुड नाइट', 'शुभ रात्रि', 'शुभ रात्री', 'झोपतो', 'झोपते', 'झोपायला', 'jhopto', 'zopto', 'zhopto']),
+    morning: N(['good morning', 'suprabhat', 'uth gaya', 'uth gayi', 'uth gaye', 'सुप्रभात', 'गुड मॉर्निंग', 'उठ गया', 'उठ गई', 'उठ गए', 'उठलो', 'uthlo']),
+    all: N(['sab', 'saari', 'sari', 'saare', 'sare', 'sagla', 'sagle', 'sagli', 'सब', 'सारी', 'सारे', 'सगळे', 'सगळं', 'सगळी', 'सगळा', 'everything']),
     yes: N(['haan', 'han', 'ha', 'haa', 'ho', 'ji', 'ji haan', 'yes', 'हाँ', 'हां', 'हा', 'हो', 'जी', 'जी हां', 'हाँ जी', 'karo', 'करो', 'kar do', 'कर दो', 'लगा दो', 'laga do', 'चालेल']),
     no: N(['nahi', 'nahin', 'na', 'naa', 'no', 'mat', 'nako', 'नहीं', 'नही', 'ना', 'मत', 'नको', 'नाही']),
     cancel: N(['ruko', 'ruk jao', 'rukho', 'ruk', 'stop', 'thamb', 'thamba', 'rehne do', 'रुको', 'रुक जाओ', 'रुक', 'थांब', 'थांबा', 'स्टॉप', 'रहने दो']),
@@ -188,6 +192,12 @@ const Intents = (() => {
     if (has(text, V.med)) return out({ action: 'medicine', woke });
     if (has(text, V.time)) return out({ action: 'time', woke });
     if (has(text, V.date)) return out({ action: 'date', woke });
+
+    // routines and many devices at once
+    if (has(text, V.night)) return out({ action: 'routine_night', woke });
+    if (has(text, V.morning)) return out({ action: 'routine_morning', woke });
+    if (has(text, V.all) && has(text, V.off)) return out({ action: 'all_off', woke });
+    if (has(text, V.all) && has(text, V.light) && has(text, V.on)) return out({ action: 'all_lights_on', woke });
 
     // home devices
     if (has(text, V.torch)) return out({ action: has(text, V.off) ? 'torch_off' : 'torch_on', woke, device: 'phone' });

@@ -31,7 +31,7 @@
   const D = {
     tv: {
       overlay: $('tvNaatu'), toast: $('tvScreen').querySelector('.toast'),
-      layers: { home: 'tvHome', player: 'tvPlayer', app: 'tvApp', photos: 'tvPhotos', call: 'tvCall', choices: 'tvChoices' },
+      layers: { home: 'tvHome', player: 'tvPlayer', app: 'tvApp', photos: 'tvPhotos', call: 'tvCall', gift: 'tvGift', choices: 'tvChoices' },
       screen: 'home', choicesEl: $('tvChoices')
     },
     phone: {
@@ -138,7 +138,18 @@
       callEnded: 'कॉल बंद कर दिया।',
       remind: (e, m, t) => `${e}, ${t} बजे की ${m} का समय हो गया। ले ली हो तो बोलिए, हो गया।`,
       medTaken: 'बहुत बढ़िया। घरवालों को बता दिया।', medLater: 'ठीक है, दस मिनट बाद फिर याद दिलाऊँगा।',
-      medTime: (t) => `${t} बजे · दवाई का समय`
+      medTime: (t) => `${t} बजे · दवाई का समय`,
+      cap: { routine_night: '🌙 शुभ रात्रि: सब बंद, दरवाज़ा बंद', routine_morning: '🌅 सुप्रभात: लाइट और आरती', all_off: '⏻ लाइट, पंखा, एसी बंद', all_lights_on: '💡 सारी लाइटें चालू' },
+      night: (e) => `शुभ रात्रि ${e}। लाइट, पंखा और एसी बंद कर दिए, और दरवाज़ा भी बंद है।`,
+      morning: (e) => `सुप्रभात ${e}! हॉल की लाइट जला दी और आरती लगा दी।`,
+      allOff: 'लाइट, पंखा और एसी, सब बंद कर दिया।', allOn: 'सारी लाइटें जला दीं।',
+      cNight: 'शुभ रात्रि · सब बंद', cMorning: 'सुप्रभात · लाइट चालू', cAllOff: 'लाइट · पंखा · एसी · बंद', cAllOn: 'सारी लाइटें · चालू',
+      photoFrom: (n) => `${n} ने फ़ोटो भेजी`, photoAsk: (n) => `${n} ने एक फ़ोटो भेजी है। देखिए! ${n} को वीडियो कॉल करूँ?`,
+      helpTitle: 'मदद आ रही है', helpSub: (f) => `${f} को खबर दी है · जवाब का इंतज़ार`,
+      helpAckTitle: (f) => `${f} ने देख लिया ✓`, helpAck: (f) => `${f} ने आपका संदेश देख लिया है। वो अभी फ़ोन कर रहे हैं।`,
+      helpEsc: (f, n) => `${f} ने अभी तक जवाब नहीं दिया। ${n} को वीडियो कॉल लगा रहा हूँ।`,
+      checkIn: (f, e) => `${e}, ${f} पूछ रहे हैं, सब ठीक है?`, checkOk: (f) => `बढ़िया। ${f} को बता दिया कि सब ठीक है।`,
+      nextMed: (m, t) => `💊 ${t} बजे · ${m}`, noMed: '🙏 आज की सारी दवाई हो गई'
     },
     mr: {
       trySay: ['“रामायण लाव”', '“अद्वैतला व्हिडिओ कॉल कर”', '“बेडरूमचा दिवा लाव”'],
@@ -148,7 +159,18 @@
       callEnded: 'कॉल बंद केला.',
       remind: (e, m, t) => `${e}, ${t} वाजताच्या ${m}ची वेळ झाली. घेतली असेल तर म्हणा, झालं.`,
       medTaken: 'छान. घरच्यांना कळवलं.', medLater: 'ठीक आहे, दहा मिनिटांनी पुन्हा आठवण करून देतो.',
-      medTime: (t) => `${t} वाजता · औषधाची वेळ`
+      medTime: (t) => `${t} वाजता · औषधाची वेळ`,
+      cap: { routine_night: '🌙 शुभ रात्री: सगळं बंद, दार बंद', routine_morning: '🌅 सुप्रभात: दिवा आणि आरती', all_off: '⏻ दिवे, पंखा, एसी बंद', all_lights_on: '💡 सगळे दिवे चालू' },
+      night: (e) => `शुभ रात्री ${e}. दिवे, पंखा आणि एसी बंद केले, आणि दारही बंद आहे.`,
+      morning: (e) => `सुप्रभात ${e}! हॉलचा दिवा लावला आणि आरती लावली.`,
+      allOff: 'दिवे, पंखा आणि एसी, सगळं बंद केलं.', allOn: 'सगळे दिवे लावले.',
+      cNight: 'शुभ रात्री · सगळं बंद', cMorning: 'सुप्रभात · दिवा चालू', cAllOff: 'दिवे · पंखा · एसी · बंद', cAllOn: 'सगळे दिवे · चालू',
+      photoFrom: (n) => `${n}ने फोटो पाठवला`, photoAsk: (n) => `${n}ने एक फोटो पाठवला आहे. बघा! ${n}ला व्हिडिओ कॉल लावू?`,
+      helpTitle: 'मदत येत आहे', helpSub: (f) => `${f}ला कळवलं आहे · उत्तराची वाट`,
+      helpAckTitle: (f) => `${f}ने पाहिलं ✓`, helpAck: (f) => `${f}ने तुमचा निरोप पाहिला आहे. तो लगेच फोन करतोय.`,
+      helpEsc: (f, n) => `${f}ने अजून उत्तर दिलं नाही. ${n}ला व्हिडिओ कॉल लावतो.`,
+      checkIn: (f, e) => `${e}, ${f} विचारतोय, सगळं ठीक आहे ना?`, checkOk: (f) => `छान. ${f}ला कळवलं की सगळं ठीक आहे.`,
+      nextMed: (m, t) => `💊 ${t} वाजता · ${m}`, noMed: '🙏 आजची सगळी औषधं झाली'
     }
   };
   const tx = () => X[state.lang] || X.hi;
@@ -231,7 +253,7 @@
     const box = (dev === 'tv' ? $('tvScreen') : $('phoneScreen')).querySelector('.big-confirm');
     let text = '';
     if (iotId) { const el = $(iotId); icon = icon || el.querySelector('.iot-icon').textContent; text = `${el.querySelector('.iot-name').textContent} · ${el.querySelector('.iot-state').textContent}`; }
-    else text = state.home.torch ? 'टॉर्च · चालू' : 'टॉर्च · बंद';
+    else text = arguments[3] || (state.home.torch ? 'टॉर्च · चालू' : 'टॉर्च · बंद');
     box.querySelector('.bc-icon').textContent = icon; box.querySelector('.bc-text').textContent = text;
     box.classList.remove('off'); box.classList.toggle('off', /बंद|off/i.test(text) && !/🔒/.test(icon));
     box.classList.add('show'); clearTimer('confirm' + dev);
@@ -313,6 +335,8 @@
       state.timers.silence = setTimeout(goIdle, 8000);
     } else if (state.mode === 'record') {
       state.timers.silence = setTimeout(async () => { stopRecording(); await speak(L().silence); goIdle(); }, 9000);
+    } else if (state.mode === 'checkin') {
+      state.timers.silence = setTimeout(() => { Store.addLog({ action: 'checkin_noreply', by: 'elder' }); goIdle(); }, 12000);
     } else if (state.mode === 'reminder') {
       state.timers.silence = setTimeout(goIdle, 12000);   // the card stays on screen until answered
     }
@@ -324,7 +348,7 @@
   async function wake(dev) {
     clearTimer('preview');
     state.device = dev || defaultDevice();
-    state.mode = 'listening'; state.fails = 0;
+    state.mode = 'listening'; state.fails = 0; markActive();
     setNaatu('listening'); heard(''); duck(true);
     await speak(L().wake(elder()));
     setNaatu('listening'); restartSilence();
@@ -341,6 +365,7 @@
     const r = Intents.parse(txt, { settings, log: Store.log(), mode: state.mode, lastAction: state.lastAction });
     if (state.mode === 'idle') {
       if (!r.woke) return;      // TV dialogue and household chatter are ignored
+      markActive();
       state.device = fromDevice || (r.device === 'phone' ? 'phone' : defaultDevice());
       if (r.action === 'wake') { wake(state.device); return; }
       setNaatu('listening');
@@ -356,6 +381,7 @@
     if (state.mode === 'busy') return;
     if (state.mode === 'record') return finishRecording(r);
     if (state.mode === 'reminder') return answerReminder(r);
+    if (state.mode === 'checkin') return answerCheckIn(r);
     if (state.mode === 'choice' && state.callMissed) {
       const raw = (r.heard || '').toLowerCase();
       let pick = r.action === 'choose' ? r.index : -1;
@@ -422,7 +448,7 @@
     if (r.action === 'play_show') return c.show(r.item);
     if (r.action === 'video_call') return c.call(r.item);
     if (r.action === 'open_app') return c.app(r.item);
-    return c[r.action] || '';
+    return c[r.action] || tx().cap[r.action] || '';
   }
 
   // show what Naatu understood for 1.5 s before acting ("ruko" cancels)
@@ -466,12 +492,24 @@
       case 'tv_on': state.tvOn = true; showLayer('tv', 'home'); line = t.tvOn; break;
       case 'tv_off': line = t.tvOff; break;
       case 'help': raiseHelp(); line = t.help(familyDev()); break;
+      case 'routine_night':
+        Object.assign(h, { hall: false, bedroom: false, fan: false, ac: false, locked: true });
+        ['iotHallLight', 'iotBedLight', 'iotFan', 'iotAc', 'iotDoor'].forEach(flash); line = tx().night(elder()); break;
+      case 'routine_morning': {
+        h.hall = true; flash('iotHallLight'); state.tvOn = true;
+        const aarti = settings.songs.find((x) => x.id === 'aarti'); if (aarti) playMedia('tv', aarti, 'song');
+        line = tx().morning(elder()); break;
+      }
+      case 'all_off': Object.assign(h, { hall: false, bedroom: false, fan: false, ac: false }); ['iotHallLight', 'iotBedLight', 'iotFan', 'iotAc'].forEach(flash); line = tx().allOff; break;
+      case 'all_lights_on': Object.assign(h, { hall: true, bedroom: true }); ['iotHallLight', 'iotBedLight'].forEach(flash); line = tx().allOn; break;
     }
     renderHome();
     const iotFor = { lights_on: room === 'bedroom' ? 'iotBedLight' : 'iotHallLight', lights_off: room === 'bedroom' ? 'iotBedLight' : 'iotHallLight',
       fan_on: 'iotFan', fan_off: 'iotFan', ac_on: 'iotAc', ac_off: 'iotAc', lock_door: 'iotDoor', unlock_door: 'iotDoor', volume_up: 'iotVol', volume_down: 'iotVol' };
     if (iotFor[r.action]) bigConfirm(state.device, iotFor[r.action]);
     if (r.action === 'torch_on' || r.action === 'torch_off') bigConfirm('phone', null, '🔦');
+    const multi = { routine_night: ['🌙', tx().cNight, true], routine_morning: ['🌅', tx().cMorning], all_off: ['⏻', tx().cAllOff, true], all_lights_on: ['💡', tx().cAllOn] }[r.action];
+    if (multi) { bigConfirm(state.device, null, multi[0], multi[1]); setTimeout(() => (state.device === 'tv' ? $('tvScreen') : $('phoneScreen')).querySelector('.big-confirm').classList.toggle('off', !!multi[2]), 0); }
     Store.addLog({ action: r.action, target: r.item ? r.item.id : (r.room || null), by: 'elder', heard: r.heard, device: target || 'home' });
     if (r.item) state.lastAction = r;
     await speak(line);
@@ -688,14 +726,55 @@
   }
   function raiseHelp() {
     try { localStorage.setItem('naatu_alert', JSON.stringify({ t: new Date().toISOString(), who: settings.elderName })); } catch (e) {}
-    toast(state.device, `🆘 ${familyDev()} को खबर भेजी गई`);
+    startHelpCountdown(state.device);   // the countdown card replaces the old toast
+  }
+  // Help escalation (Apple Help Message / Alexa Emergency Assist): if nobody answers, call the next person
+  const HELP_SECONDS = 30;   // shortened for the demo; a real setting would be about 2 minutes
+  const helpCard = (dev) => (dev === 'tv' ? $('tvScreen') : $('phoneScreen')).querySelector('.help-card');
+  function startHelpCountdown(dev) {
+    stopHelp(); try { localStorage.removeItem('naatu_ack'); } catch (e) {}
+    const card = helpCard(dev); const f = familyDev();
+    card.classList.remove('ack'); card.classList.add('show');
+    card.querySelector('.help-title').textContent = tx().helpTitle;
+    card.querySelector('.help-sub').textContent = tx().helpSub(f);
+    state.help = { dev, t0: Date.now() };
+    const prog = card.querySelector('.prog'); const C = 2 * Math.PI * 52; prog.style.strokeDasharray = C;
+    const upd = () => {
+      const left = Math.max(0, HELP_SECONDS - Math.floor((Date.now() - state.help.t0) / 1000));
+      card.querySelector('.help-sec').textContent = left; prog.style.strokeDashoffset = C * (1 - left / HELP_SECONDS);
+      if (left <= 0) escalateHelp();
+    };
+    upd(); state.timers.help = setInterval(upd, 500);
+  }
+  function stopHelp() { clearInterval(state.timers.help); state.help = null; }
+  async function escalateHelp() {
+    const h = state.help; if (!h) return; stopHelp();
+    helpCard(h.dev).classList.remove('show');
+    const first = settings.contacts.find((c) => c.name === settings.familyNotifyName) || settings.contacts[0];
+    const next = settings.contacts.find((c) => c.id !== first.id && !noAnswer(c)) || first;
+    Store.addLog({ action: 'help_escalated', target: next.id, by: 'elder' });
+    clearTimer('silence'); state.device = h.dev; state.mode = 'busy'; setNaatu('doing');
+    await speak(tx().helpEsc(first.dev, next.dev));
+    startCall(h.dev, next); goIdle();
+  }
+  async function helpAcknowledged(who) {
+    const h = state.help; if (!h) return; stopHelp();
+    const card = helpCard(h.dev); const c = settings.contacts.find((x) => x.name === who); const n = c ? c.dev : who;
+    card.classList.add('ack'); card.querySelector('.help-title').textContent = tx().helpAckTitle(n); card.querySelector('.help-sub').textContent = '';
+    clearTimer('silence'); state.device = h.dev; state.mode = 'busy'; setNaatu('done');
+    await speak(tx().helpAck(n));
+    setTimeout(() => card.classList.remove('show', 'ack'), 4000); followup();
   }
 
   // family page actions arrive via browser storage; each is announced aloud at home
   window.addEventListener('storage', async (e) => {
     if (e.key === STORE_KEY) { settings = Store.load(); applySupport(); return; }
+    if (e.key === 'naatu_ack' && e.newValue) { try { helpAcknowledged(JSON.parse(e.newValue).who); } catch (err) {} return; }
     if (e.key !== 'naatu_remote' || !e.newValue) return;
     let msg; try { msg = JSON.parse(e.newValue); } catch (err) { return; }
+    markActive();
+    if (msg.action === 'photo') return receivePhoto(msg);
+    if (msg.action === 'check_in') return checkIn(msg);
     const t = L();
     if (msg.action === 'lights_off') { state.home.hall = false; flash('iotHallLight'); }
     if (msg.action === 'lights_on') { state.home.hall = true; flash('iotHallLight'); }
@@ -715,6 +794,57 @@
     await speak(t.remote(wc ? wc.dev : msg.who, t.remoteWhat[msg.action] || msg.action));
     setTimeout(() => { if (state.mode === 'idle') hideNaatu(); state.device = prev; }, 2500);
   });
+
+  // ---------------- family sends a photo (Alexa "send photos to Echo") ----------------
+  async function receivePhoto(msg) {
+    const c = settings.contacts.find((x) => x.name === msg.who) || settings.contacts[0];
+    state.tvOn = true; renderHome(); setAmbient(false);
+    $('tvGiftImg').src = msg.src; $('tvGiftFrom').textContent = `📷 ${tx().photoFrom(c.dev)}`;
+    $('tvGiftNote').textContent = msg.note ? `“${msg.note}”` : ''; $('tvGiftNote').hidden = !msg.note;
+    showLayer('tv', 'gift');
+    Store.addLog({ action: 'photo_seen', target: c.id, by: 'elder' });
+    clearTimer('silence'); clearTimer('preview'); state.device = 'tv'; state.mode = 'busy'; heard(''); setNaatu('done');
+    await speak(tx().photoAsk(c.dev));
+    state.pending = { action: 'video_call', item: c, lang: state.lang, confidence: 1, heard: '' };
+    state.mode = 'confirm'; setNaatu('listening'); restartSilence();
+  }
+
+  // ---------------- family asks Naatu to check in (Alexa Together-style) ----------------
+  async function checkIn(msg) {
+    const c = settings.contacts.find((x) => x.name === msg.who); const f = c ? c.dev : msg.who;
+    clearTimer('silence'); clearTimer('preview'); state.device = defaultDevice(); setAmbient(false);
+    state.mode = 'busy'; heard(''); setNaatu('doing'); duck(true);
+    state.checkFrom = f;
+    await speak(tx().checkIn(f, elder()));
+    state.mode = 'checkin'; setNaatu('listening'); restartSilence();
+  }
+  async function answerCheckIn(r) {
+    const raw = (r.heard || '').toLowerCase(); const f = state.checkFrom;
+    if (r.action === 'help' || /nahi|नहीं|नाही|madad|मदद|मदत/.test(raw)) { state.mode = 'listening'; return preview(Object.assign({}, r, { action: 'help', confidence: 1 }), true); }
+    Store.addLog({ action: 'checkin_ok', by: 'elder', heard: r.heard || '' });
+    state.mode = 'busy'; setNaatu('done'); await speak(tx().checkOk(f)); followup();
+  }
+
+  // ---------------- far view on the TV (Nest ultrasound sensing / Echo proximity) ----------------
+  state.lastActive = Date.now();
+  function markActive() { state.lastActive = Date.now(); if ($('tvScreen').classList.contains('ambient')) setAmbient(false); }
+  function upcomingReminder() {
+    const now = new Date(); const mins = now.getHours() * 60 + now.getMinutes();
+    const toMin = (x) => { const [hh, mm] = x.split(':').map(Number); return hh * 60 + mm; };
+    return (settings.reminders || []).slice().sort((a, b) => toMin(a.time) - toMin(b.time)).find((rm) => toMin(rm.time) > mins);
+  }
+  function fillAmbient() {
+    const now = new Date();
+    $('tvAmbient').querySelector('.amb-time').textContent = now.toLocaleTimeString('en-IN', { hour: 'numeric', minute: '2-digit', hour12: true }).replace(/\s?(am|pm)/i, '');
+    $('tvAmbient').querySelector('.amb-date').textContent = now.toLocaleDateString(state.lang === 'mr' ? 'mr-IN' : 'hi-IN', { weekday: 'long', day: 'numeric', month: 'long' });
+    const rm = upcomingReminder();
+    $('tvAmbient').querySelector('.amb-card').textContent = rm ? tx().nextMed(remLabel(rm), fmtHour(rm.time)) : tx().noMed;
+  }
+  function setAmbient(on) { if (on) fillAmbient(); $('tvScreen').classList.toggle('ambient', !!on); }
+  setInterval(() => {
+    if (state.mode === 'idle' && state.tvOn && D.tv.screen === 'home' && !state.speaking && Date.now() - state.lastActive > 60000) setAmbient(true);
+    if ($('tvScreen').classList.contains('ambient')) fillAmbient();
+  }, 5000);
 
   // ---------------- clocks ----------------
   function tick() {
@@ -741,9 +871,11 @@
   const samples = ['Naatu', 'Naatu, Ramayan laga do', 'नातू, कल वाला लता जी का गाना लगाओ', 'Naatu, Lata ji ka gaana lagao', '2',
     'Naatu, YouTube kholo', 'Naatu, phone pe WhatsApp kholo', 'Naatu, Advait ko video call karo', 'Naatu, bedroom ki light jalao',
     'Naatu, pankha band karo', 'Naatu, AC chalu karo', 'Naatu, torch jalao', 'Naatu, darwaza kholo', 'haan', 'Naatu, dawai ka time ho gaya?',
-    'Naatu, TV band karo', 'Naatu, Riya ko video call karo', 'फिर से', 'sandesh bhejo', 'Riya, khana kha liya, shaam ko phone karna', 'ho gaya', 'baad mein', 'Naatu, TV chalu karo', 'नातू, कालचं गाणं लाव', 'Naatu madad', 'ruko', 'bas'];
+    'Naatu, so raha hoon', 'Naatu, good morning', 'Naatu, sab band karo', 'Naatu, saari lights jalao', 'Naatu, TV band karo', 'Naatu, Riya ko video call karo', 'फिर से', 'sandesh bhejo', 'Riya, khana kha liya, shaam ko phone karna', 'ho gaya', 'baad mein', 'Naatu, TV chalu karo', 'नातू, कालचं गाणं लाव', 'Naatu madad', 'ruko', 'bas'];
   const box = document.querySelector('.dev-samples');
-  [['⏰ Medicine reminder (demo)', () => remind(nextReminder())]].forEach(([label, fn]) => {
+  [['⏰ Medicine reminder (demo)', () => remind(nextReminder())],
+   ['🧍 Step away from TV (far view)', () => setAmbient(true)],
+   ['🚶 Walk closer', () => markActive()]].forEach(([label, fn]) => {
     const b = document.createElement('button'); b.type = 'button'; b.textContent = label; b.className = 'demo'; b.addEventListener('click', fn); box.appendChild(b);
   });
   samples.forEach((s) => { const b = document.createElement('button'); b.type = 'button'; b.textContent = s; b.addEventListener('click', () => onHeard(s)); box.appendChild(b); });

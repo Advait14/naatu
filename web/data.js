@@ -28,6 +28,7 @@ const DEFAULT_SETTINGS = {
   elderNameDev: 'अजोबा',
   language: 'hi-IN',           // speech recognition language: hi-IN or mr-IN
   familyNotifyName: 'Advait',
+  checkInBy: '10:00',          // family is alerted if there is no activity by this time
   contacts: [
     { id: 'advait', name: 'Advait', dev: 'अद्वैत', relation: 'पोता', aliases: ['advait', 'adwait', 'advaith', 'अद्वैत', 'अद्वेत', 'अदवैत'], photo: svgAvatar('A', '#e2643a') },
     { id: 'mummy', name: 'Mummy', dev: 'मम्मी', relation: 'बेटी', aliases: ['mummy', 'mumy', 'मम्मी', 'aai', 'आई', 'beti', 'बेटी'], photo: svgAvatar('M', '#7a5cc4') },

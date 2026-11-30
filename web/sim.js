@@ -77,7 +77,8 @@
       cancel: 'ठीक है, रुक गया।', bye: (n) => `ठीक है, ${n}।`, ok: 'ठीक है।',
       welcome: (n) => `नमस्ते ${n}। मैं नातू। जब भी कुछ चाहिए, बस नातू बोलिए।`,
       remote: (who, what) => `${who} ने ${what}।`,
-      remoteWhat: { lights_off: 'लाइट बंद की', lights_on: 'लाइट जलाई', lock_door: 'दरवाज़ा बंद किया' },
+      remoteWhat: { lights_off: 'लाइट बंद की', lights_on: 'लाइट जलाई', lock_door: 'दरवाज़ा बंद किया',
+        routine_morning: 'सुबह की दिनचर्या चलाई: लाइट जलाई और आरती लगाई', routine_night: 'शुभ रात्रि दिनचर्या चलाई: लाइट और पंखा बंद, दरवाज़ा बंद' },
       state: { listening: 'सुन रहा हूँ', thinking: 'समझ रहा हूँ', doing: 'कर रहा हूँ', done: 'हो गया', followup: 'और कुछ?' },
       kind: { song: '🎵 गाना', show: '📺 शो' },
       on: 'चालू', off: 'बंद', open: 'खुला', closed: 'बंद',
@@ -112,7 +113,8 @@
       cancel: 'ठीक आहे, थांबलो.', bye: (n) => `बरं, ${n}.`, ok: 'बरं.',
       welcome: (n) => `नमस्कार ${n}. मी नातू. काही लागलं तर फक्त नातू म्हणा.`,
       remote: (who, what) => `${who}ने ${what}.`,
-      remoteWhat: { lights_off: 'दिवा बंद केला', lights_on: 'दिवा लावला', lock_door: 'दार बंद केलं' },
+      remoteWhat: { lights_off: 'दिवा बंद केला', lights_on: 'दिवा लावला', lock_door: 'दार बंद केलं',
+        routine_morning: 'सकाळचा दिनक्रम सुरू केला: दिवा लावला आणि आरती लावली', routine_night: 'शुभ रात्री दिनक्रम सुरू केला: दिवे आणि पंखा बंद, दार बंद' },
       state: { listening: 'ऐकतोय', thinking: 'समजून घेतोय', doing: 'करतोय', done: 'झालं', followup: 'अजून काही?' },
       kind: { song: '🎵 गाणं', show: '📺 कार्यक्रम' },
       on: 'चालू', off: 'बंद', open: 'उघडं', closed: 'बंद',
@@ -134,6 +136,7 @@
     const d = D[dev];
     Object.entries(d.layers).forEach(([k, id]) => $(id).classList.toggle('on', k === name));
     if (name !== 'choices') d.screen = name;
+    $(dev === 'tv' ? 'tvScreen' : 'phoneScreen').classList.toggle('choosing', name === 'choices');
   }
   function hideChoices() { ['tv', 'phone'].forEach((dv) => { if (D[dv].choicesEl.classList.contains('on')) showLayer(dv, D[dv].screen); }); }
 
@@ -143,6 +146,8 @@
     other.classList.remove('show');
     o.className = `${state.device === 'tv' ? 'tv-naatu' : 'ph-naatu'} show s-${s}` + (state.speaking ? ' speaking' : '');
     o.querySelector('.state-label').textContent = L().state[s] || '';
+    const LW = state.lang === 'mr' ? { listening: 'नातू ऐकतोय…', followup: 'आणखी काही? बोला, मी ऐकतोय' } : { listening: 'नातू सुन रहा है…', followup: 'और कुछ? बोलिए, मैं सुन रहा हूँ' };
+    o.querySelector('.listen-word').textContent = LW[s] || '';
     const live = ['listening', 'followup'].includes(s);
     $('remoteMic').classList.toggle('live', live && state.device === 'tv');
     $('phoneMicBtn').classList.toggle('live', live && state.device === 'phone');
@@ -152,6 +157,7 @@
     ['tv', 'phone'].forEach((dv) => {
       const o = D[dv].overlay; o.classList.remove('show');
       o.querySelector('.caption').classList.remove('show'); o.querySelector('.heard').classList.remove('show');
+      o.querySelector('.big-heard').classList.remove('show');
     });
     $('remoteMic').classList.remove('live'); $('phoneMicBtn').classList.remove('live');
     $('listenDot').className = 'listen-dot on';
@@ -163,8 +169,10 @@
   }
   function heard(text) {
     const h = D[state.device].overlay.querySelector('.heard');
-    if (!text) { h.classList.remove('show'); return; }
+    if (!text) { h.classList.remove('show'); D[state.device].overlay.querySelector('.big-heard').classList.remove('show'); return; }
     h.textContent = `“${text}”`; h.classList.add('show');
+    const b = D[state.device].overlay.querySelector('.big-heard');
+    b.textContent = text; b.classList.add('show');
   }
   function toast(dev, text, ms = 3500) {
     const t = D[dev].toast; t.textContent = text; t.hidden = false;
@@ -185,7 +193,26 @@
     $('phTorch').hidden = !h.torch;
     $('tvOff').classList.toggle('on', !state.tvOn);
   }
-  function flash(id) { const el = $(id); el.classList.add('flash'); setTimeout(() => el.classList.remove('flash'), 1200); }
+  function flash(id) {
+    const el = $(id); el.classList.add('flash', 'updating');
+    setTimeout(() => el.classList.remove('flash'), 1200);
+    setTimeout(() => el.classList.remove('updating'), 900);
+  }
+  // Big glowing confirmation (Alexa pattern): shows the device's new state on the screen Naatu is on
+  function bigConfirm(dev, iotId, icon) {
+    const box = (dev === 'tv' ? $('tvScreen') : $('phoneScreen')).querySelector('.big-confirm');
+    let text = '';
+    if (iotId) { const el = $(iotId); icon = icon || el.querySelector('.iot-icon').textContent; text = `${el.querySelector('.iot-name').textContent} · ${el.querySelector('.iot-state').textContent}`; }
+    else text = state.home.torch ? 'टॉर्च · चालू' : 'टॉर्च · बंद';
+    box.querySelector('.bc-icon').textContent = icon; box.querySelector('.bc-text').textContent = text;
+    box.classList.remove('off'); box.classList.toggle('off', /बंद|off/i.test(text) && !/🔒/.test(icon));
+    box.classList.add('show'); clearTimer('confirm' + dev);
+    state.timers['confirm' + dev] = setTimeout(() => box.classList.remove('show'), 2400);
+  }
+  // support settings from the family page (Lloyds pattern)
+  const support = () => (window.NaatuOpts && NaatuOpts.on('support') && settings.support) || {};
+  function applySupport() { document.body.classList.toggle('big-captions', !!support().bigCaptions); }
+  window.addEventListener('naatu-opts', applySupport);
 
   // ---------------- speech out ----------------
   let voices = [];
@@ -219,7 +246,7 @@
       speechSynthesis.cancel();
       const u = new SpeechSynthesisUtterance(text);
       const v = pickVoice(); if (v) u.voice = v;
-      u.lang = v ? v.lang : 'hi-IN'; u.rate = 0.85;
+      u.lang = v ? v.lang : 'hi-IN'; u.rate = support().slowVoice ? 0.7 : 0.85;
       u.onend = finish; u.onerror = finish;
       speechSynthesis.speak(u);
       state.timers.speakFallback = setTimeout(finish, 2500 + text.length * 120);
@@ -399,6 +426,10 @@
       case 'help': raiseHelp(); line = t.help(familyDev()); break;
     }
     renderHome();
+    const iotFor = { lights_on: room === 'bedroom' ? 'iotBedLight' : 'iotHallLight', lights_off: room === 'bedroom' ? 'iotBedLight' : 'iotHallLight',
+      fan_on: 'iotFan', fan_off: 'iotFan', ac_on: 'iotAc', ac_off: 'iotAc', lock_door: 'iotDoor', unlock_door: 'iotDoor', volume_up: 'iotVol', volume_down: 'iotVol' };
+    if (iotFor[r.action]) bigConfirm(state.device, iotFor[r.action]);
+    if (r.action === 'torch_on' || r.action === 'torch_off') bigConfirm('phone', null, '🔦');
     Store.addLog({ action: r.action, target: r.item ? r.item.id : (r.room || null), by: 'elder', heard: r.heard, device: target || 'home' });
     if (r.item) state.lastAction = r;
     await speak(line);
@@ -436,11 +467,12 @@
     const icon = { play_song: '🎵', play_show: '📺', video_call: '📞' };
     list.forEach((c, i) => {
       const b = document.createElement('button'); b.className = 'choice-card';
-      b.innerHTML = `<span class="num">${i + 1}</span><span>${icon[c._kind] || ''} ${c.dev}<span class="sub">${c.title || c.name || ''}</span></span>`;
+      b.innerHTML = `<span class="num">${i + 1}</span><span class="ico">${icon[c._kind] || ''}</span><span class="lbl">${c.dev}<span class="sub">${c.title || c.name || ''}</span></span>`;
       b.addEventListener('click', () => handle({ action: 'choose', index: i, heard: String(i + 1), lang: state.lang }));
       grid.appendChild(b);
     });
     Object.entries(D[state.device].layers).forEach(([k, id]) => { if (k === 'choices') $(id).classList.add('on'); });
+    $(state.device === 'tv' ? 'tvScreen' : 'phoneScreen').classList.add('choosing');
   }
   function askConfirm(p, q) {
     state.pending = p; state.mode = 'confirm'; setNaatu('listening');
@@ -508,13 +540,21 @@
 
   // family page actions arrive via browser storage; each is announced aloud at home
   window.addEventListener('storage', async (e) => {
-    if (e.key === STORE_KEY) { settings = Store.load(); return; }
+    if (e.key === STORE_KEY) { settings = Store.load(); applySupport(); return; }
     if (e.key !== 'naatu_remote' || !e.newValue) return;
     let msg; try { msg = JSON.parse(e.newValue); } catch (err) { return; }
     const t = L();
     if (msg.action === 'lights_off') { state.home.hall = false; flash('iotHallLight'); }
     if (msg.action === 'lights_on') { state.home.hall = true; flash('iotHallLight'); }
     if (msg.action === 'lock_door') { state.home.locked = true; flash('iotDoor'); }
+    if (msg.action === 'routine_morning') {
+      state.home.hall = true; flash('iotHallLight'); state.tvOn = true;
+      const aarti = settings.songs.find((x) => x.id === 'aarti'); if (aarti) playMedia('tv', aarti, 'song');
+    }
+    if (msg.action === 'routine_night') {
+      Object.assign(state.home, { hall: false, bedroom: false, fan: false, locked: true });
+      ['iotHallLight', 'iotBedLight', 'iotFan', 'iotDoor'].forEach(flash);
+    }
     renderHome();
     const wc = settings.contacts.find((x) => x.name === msg.who);
     const prev = state.device; state.device = defaultDevice();
@@ -556,6 +596,14 @@
     settings.language = e.target.value; Store.save(settings);
     state.lang = settings.language.startsWith('mr') ? 'mr' : 'hi'; startRec(); tick();
   });
+
+  // CC button (Pi pattern): captions on/off, remembered for this browser
+  try { if (localStorage.getItem('naatu_cc') === 'off') document.body.classList.add('cc-off'); } catch (e) {}
+  document.querySelectorAll('.cc-btn').forEach((b) => b.addEventListener('click', (e) => {
+    e.stopPropagation(); const off = document.body.classList.toggle('cc-off');
+    try { localStorage.setItem('naatu_cc', off ? 'off' : 'on'); } catch (err) {}
+  }));
+  applySupport();
 
   // ---------------- start ----------------
   if (!SR) $('supportWarn').hidden = false;

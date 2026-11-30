@@ -30,13 +30,35 @@
     .log { max-height:220px; overflow:auto; font-size:15px; }
     .log div { padding:4px 0; border-bottom:1px dashed var(--line); }
     .note { color:var(--dim); font-size:14px; }
+    [hidden] { display:none !important; }
+    header { display:flex; justify-content:space-between; align-items:flex-start; gap:12px; flex-wrap:wrap; }
+    .opt-open { font-size:14px; padding:6px 12px; border-radius:999px; border:1px solid var(--line); background:#fff; cursor:pointer; }
+    .opt-panel { position:fixed; top:0; right:0; bottom:0; width:min(400px,100vw); z-index:70; overflow-y:auto; background:#fffaf3; padding:16px 18px 24px; box-shadow:-10px 0 40px rgba(0,0,0,.25); }
+    .opt-head { display:flex; justify-content:space-between; align-items:center; font-size:20px; }
+    .opt-x { border:0; background:transparent; font-size:20px; width:40px; height:40px; padding:0; }
+    .opt-note { font-size:14px; color:var(--dim); margin:4px 0 10px; }
+    .opt-bulk { display:flex; gap:6px; flex-wrap:wrap; } .opt-bulk button { font-size:13px; padding:6px 10px; }
+    .opt-group { font-size:12px; text-transform:uppercase; letter-spacing:.6px; color:#a0602a; margin:16px 0 4px; font-weight:700; }
+    .opt-row { display:flex; gap:10px; align-items:flex-start; padding:8px 0; border-bottom:1px solid #f0e6da; cursor:pointer; color:var(--text); font-size:15px; margin:0; }
+    .opt-row input { width:20px; height:20px; margin-top:2px; accent-color:var(--accent); flex:none; }
+    .opt-name { display:block; font-weight:600; } .opt-src { font-size:13px; color:#b8552c; } .opt-msg { font-size:13px; color:var(--good); word-break:break-all; }
+    .routine { display:flex; align-items:center; gap:14px; padding:12px 14px; border-radius:12px; background:#fdf1dc; margin-bottom:10px; flex-wrap:wrap; }
+    .routine.night { background:#e6e9f5; }
+    .routine .ic { font-size:30px; } .routine .rt { flex:1; min-width:200px; } .routine b { font-size:18px; display:block; } .routine span { color:var(--dim); font-size:14px; }
+    .support-q { text-align:center; padding:8px 0; } .support-q .ic { font-size:44px; }
+    .support-q p { color:var(--dim); max-width:520px; margin:6px auto 14px; }
+    .support-q .big { display:block; width:100%; max-width:420px; margin:8px auto; font-size:18px; padding:14px; border-radius:12px; }
+    .support-q .big.dark { background:var(--text); color:#fff; border-color:var(--text); }
+    .check { display:flex; gap:10px; align-items:center; font-size:17px; color:var(--text); margin:10px 0; }
+    .check input { width:22px; height:22px; accent-color:var(--accent); }
     @media (max-width:600px) { .grid2 { grid-template-columns:1fr; } }
   </style>
 </head>
 <body>
   <header>
-    <h1>Naatu · Family</h1>
-    <p>For grandchildren and children: set up Naatu from anywhere, and see how the day is going at home.</p>
+    <div><h1>Naatu · Family</h1>
+    <p>For grandchildren and children: set up Naatu from anywhere, and see how the day is going at home.</p></div>
+    <div data-opt-slot></div>
   </header>
   <main>
     <section>
@@ -55,6 +77,30 @@
         <button data-act="lights_on">💡 Switch light on</button>
         <button data-act="lock_door">🔒 Lock the door</button>
       </div>
+    </section>
+
+    <section data-opt="support" hidden>
+      <h2>Extra support</h2>
+      <div class="support-q" id="supportAsk">
+        <div class="ic">🤝</div>
+        <div style="font-size:22px;font-weight:700">Does <span class="elder-name">Ajoba</span> need any extra support?</div>
+        <p>Tell Naatu how it should talk to them. You can change this any time.</p>
+        <button class="big" id="supNo">No thanks</button>
+        <button class="big dark" id="supYes">Yes, I'd like some support</button>
+      </div>
+      <div id="supportPick" hidden>
+        <label class="check"><input type="checkbox" id="supCaptions"> Bigger captions on the TV and phone</label>
+        <label class="check"><input type="checkbox" id="supSlow"> Slower voice</label>
+        <p class="note">Saved right away. The TV picks it up without a restart.</p>
+      </div>
+      <p class="note" id="supportDone" hidden>No extra support. <a href="#" id="supChange">Change</a></p>
+    </section>
+
+    <section data-opt="routines" hidden>
+      <h2>Routines</h2>
+      <p class="note">One tap runs several things at home. Naatu announces each routine aloud on the TV.</p>
+      <div class="routine"><div class="ic">🌅</div><div class="rt"><b>Rise and shine · 7:00 am daily</b><span>Hall light on · सुखकर्ता आरती on the TV</span></div><button class="primary" data-act="routine_morning">Run now</button></div>
+      <div class="routine night"><div class="ic">🌙</div><div class="rt"><b>Good night · 9:30 pm daily</b><span>Lights and fan off · door locked</span></div><button class="primary" data-act="routine_night">Run now</button></div>
     </section>
 
     <section>
@@ -102,12 +148,13 @@
   </main>
 
   <script src="data.js"></script>
+  <script src="options.js"></script>
   <script>
   (() => {
     const $ = (id) => document.getElementById(id);
     let s = Store.load();
     const labels = { play_song:'played', play_show:'watched', video_call:'video-called', call_in:'got a call from', call_end:'ended a call with',
-      lights_on:'switched the light on', lights_off:'switched the light off', lock_door:'locked the door', unlock_door:'unlocked the door',
+      lights_on:'switched the light on', lights_off:'switched the light off', lock_door:'locked the door', routine_morning:'ran the Rise and shine routine', routine_night:'ran the Good night routine', unlock_door:'unlocked the door',
       volume_up:'turned the volume up', volume_down:'turned the volume down', show_photos:'looked at family photos', help:'asked for help' };
     const nameOf = (id) => { const all = [...s.songs, ...s.shows, ...s.contacts]; const x = all.find((i) => i.id === id); return x ? (x.title || x.name) : ''; };
     const fmtTime = (d) => d.toLocaleTimeString('en-IN', { hour:'numeric', minute:'2-digit', hour12:true });
@@ -160,6 +207,18 @@
       renderStatus();
     });
     window.addEventListener('storage', renderStatus);
+    // extra support (Lloyds pattern)
+    function renderSupport() {
+      const sp = s.support; document.querySelectorAll('.elder-name').forEach((e) => (e.textContent = s.elderName));
+      $('supportAsk').hidden = !!sp; $('supportPick').hidden = !(sp && sp.on); $('supportDone').hidden = !(sp && !sp.on);
+      if (sp && sp.on) { $('supCaptions').checked = !!sp.bigCaptions; $('supSlow').checked = !!sp.slowVoice; }
+    }
+    const saveSupport = (sp) => { s.support = sp; Store.save(s); renderSupport(); };
+    $('supNo').onclick = () => saveSupport({ on: false });
+    $('supYes').onclick = () => saveSupport({ on: true, bigCaptions: true, slowVoice: true });
+    $('supCaptions').onchange = $('supSlow').onchange = () => saveSupport({ on: true, bigCaptions: $('supCaptions').checked, slowVoice: $('supSlow').checked });
+    $('supChange').onclick = (e) => { e.preventDefault(); saveSupport(undefined); };
+    renderSupport();
     renderForm(); renderStatus(); setInterval(renderStatus, 5000);
   })();
   </script>

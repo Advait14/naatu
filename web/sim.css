@@ -221,3 +221,124 @@ a { color: var(--accent); }
 .phone-screen { container-type: inline-size; }
 .mock-player .disc { width: 22cqw; height: 22cqw; max-width: none; }
 @media (max-width: 1100px) { .tv-col { max-width: none; } }
+
+/* =========================================================
+   Design options (Mobbin references). Each block only applies
+   when its switch is on (body.opt-*). Defaults stay unchanged.
+   ========================================================= */
+.edge-glow, .big-heard, .pulse-dots, .listen-word, .cc-btn, .big-confirm { display: none; }
+
+/* options panel */
+.opt-open { font-size: 15px; padding: 6px 12px; border-radius: 999px; border: 1px solid var(--line); background: var(--panel); color: var(--text); cursor: pointer; }
+.opt-panel { position: fixed; top: 0; right: 0; bottom: 0; width: min(400px, 100vw); z-index: 70; overflow-y: auto; background: #fffaf3; color: #2a1d14; padding: 16px 18px 24px; box-shadow: -10px 0 40px rgba(0,0,0,.45); font-family: var(--font); }
+.opt-head { display: flex; justify-content: space-between; align-items: center; font-size: 20px; }
+.opt-x { border: 0; background: transparent; font-size: 20px; cursor: pointer; width: 40px; height: 40px; color: inherit; }
+.opt-note { font-size: 14px; color: #7a6a5c; margin: 4px 0 10px; line-height: 1.4; }
+.opt-bulk { display: flex; gap: 6px; flex-wrap: wrap; }
+.opt-bulk button { font-size: 13px; padding: 6px 10px; border-radius: 8px; border: 1px solid #eadfd2; background: #fff; cursor: pointer; color: inherit; }
+.opt-group { font-size: 12px; text-transform: uppercase; letter-spacing: .6px; color: #a0602a; margin: 16px 0 4px; font-weight: 700; }
+.opt-row { display: flex; gap: 10px; align-items: flex-start; padding: 8px 0; border-bottom: 1px solid #f0e6da; cursor: pointer; }
+.opt-row input { width: 20px; height: 20px; margin-top: 2px; accent-color: #e2643a; flex: none; }
+.opt-name { display: block; font-size: 15.5px; font-weight: 600; line-height: 1.3; }
+.opt-src { font-size: 13px; color: #b8552c; }
+.opt-msg { font-size: 13px; color: #2f8f6a; word-break: break-all; }
+
+/* 1. Edge glow while listening (Google) */
+.opt-glow .edge-glow { display: block; position: absolute; left: -10%; right: -10%; bottom: 0; height: 30%; pointer-events: none; opacity: 0; transition: opacity .4s;
+  background: radial-gradient(ellipse 60% 100% at 50% 100%, rgba(242,163,58,.75), rgba(226,100,58,.35) 45%, transparent 75%); }
+.opt-glow .tv-naatu .edge-glow { height: 22%; }
+.opt-glow .ph-naatu .edge-glow { bottom: -10px; height: 70%; border-radius: 0 0 30px 30px; }
+.opt-glow .s-listening .edge-glow, .opt-glow .s-followup .edge-glow { opacity: 1; animation: edgebreath 1.8s ease-in-out infinite; }
+.opt-glow .speaking .edge-glow { opacity: .45; }
+@keyframes edgebreath { 50% { opacity: .55; transform: scaleY(1.15); } }
+
+/* 2. Warm listening line + 5. follow-up prompt (Eva / Search Live) */
+.listen-word { font-family: Georgia, "Tiro Devanagari Hindi", serif; font-weight: 400; color: #fde6c2; }
+.tv-naatu .listen-word { font-size: 3.6cqw; margin-bottom: .6cqw; text-shadow: 0 2px 12px #000; }
+.ph-naatu .listen-word { font-size: 23px; margin: 2px 0 6px; }
+.opt-warmword .s-listening .listen-word, .opt-followhint .s-followup .listen-word { display: block; }
+.opt-warmword .s-listening.speaking .listen-word, .opt-followhint .s-followup.speaking .listen-word { display: none; }
+
+/* 3. What you said, in big text (YouTube Music) */
+.big-heard { font-weight: 700; color: #fff; line-height: 1.2; opacity: 0; transition: opacity .3s; pointer-events: none; }
+.opt-bigheard .big-heard { display: block; }
+.opt-bigheard .big-heard.show { opacity: 1; }
+.tv-naatu .big-heard { position: absolute; top: 3cqw; left: 3cqw; right: 22cqw; font-size: 3.8cqw; text-shadow: 0 2px 16px #000; background: linear-gradient(90deg, rgba(0,0,0,.65), transparent); padding: 1cqw 1.6cqw; border-radius: 1cqw; }
+.ph-naatu .big-heard { position: absolute; left: 4px; right: 4px; bottom: calc(100% + 80px); font-size: 26px; text-align: left; text-shadow: 0 2px 12px #000; }
+.opt-bigheard .heard { display: none !important; }
+
+/* 4. Speech-pulse dots (Meta AI) */
+.pulse-dots { justify-content: center; align-items: center; gap: 8px; height: 34px; }
+.opt-dots .pulse-dots { display: flex; }
+.pulse-dots i { width: 12px; height: 12px; border-radius: 999px; background: linear-gradient(180deg, #f2a33a, #e2643a); }
+.tv-naatu .pulse-dots { height: 3.4cqw; gap: .8cqw; margin-bottom: .6cqw; }
+.tv-naatu .pulse-dots i { width: 1.2cqw; height: 1.2cqw; }
+.s-listening .pulse-dots i, .s-followup .pulse-dots i, .speaking .pulse-dots i { animation: dotpulse 900ms ease-in-out infinite; }
+.pulse-dots i:nth-child(2) { animation-delay: 120ms !important; } .pulse-dots i:nth-child(3) { animation-delay: 240ms !important; }
+.pulse-dots i:nth-child(4) { animation-delay: 360ms !important; } .pulse-dots i:nth-child(5) { animation-delay: 480ms !important; }
+@keyframes dotpulse { 50% { transform: scaleY(2.2); } }
+.speaking .pulse-dots i { animation-duration: 420ms; }
+.opt-dots .ph-naatu .orb { width: 84px; margin-top: -54px; }
+
+/* 6. Captions on/off button (Pi) */
+.opt-cc .cc-btn { display: block; position: absolute; z-index: 3; pointer-events: auto; border: 1px solid rgba(255,255,255,.35); background: rgba(0,0,0,.55); color: #fff; font-weight: 700; border-radius: 8px; cursor: pointer; }
+.tv-naatu .cc-btn { top: 2cqw; right: 2cqw; font-size: 1.4cqw; padding: .3cqw .8cqw; }
+.ph-naatu .cc-btn { top: 12px; right: 14px; font-size: 13px; padding: 3px 8px; }
+.opt-cc.cc-off .cc-btn { text-decoration: line-through; opacity: .7; }
+.opt-cc.cc-off .caption { visibility: hidden; }
+
+/* 7. Big glowing confirmation (Alexa) */
+.opt-confirm .big-confirm { display: grid; position: absolute; inset: 0; z-index: 9; place-content: center; justify-items: center; gap: 10px; pointer-events: none; opacity: 0; transition: opacity .3s; background: rgba(10,7,5,.55); }
+.opt-confirm .big-confirm.show { opacity: 1; }
+.bc-icon { display: grid; place-items: center; border-radius: 50%; background: #e2643a; box-shadow: 0 0 0 8px rgba(242,163,58,.25), 0 0 60px 20px rgba(242,163,58,.55); }
+.big-confirm.off .bc-icon { background: #4a3d33; box-shadow: 0 0 0 8px rgba(255,255,255,.08); filter: grayscale(.6); }
+.bc-text { font-weight: 700; background: rgba(0,0,0,.55); border-radius: 999px; }
+.tv-screen .bc-icon { width: 14cqw; height: 14cqw; font-size: 7cqw; } .tv-screen .bc-text { font-size: 3cqw; padding: .4cqw 2cqw; }
+.tv-screen .big-confirm { padding-bottom: 8cqw; }
+.phone-screen .bc-icon { width: 120px; height: 120px; font-size: 56px; } .phone-screen .bc-text { font-size: 22px; padding: 4px 16px; }
+.phone-screen .big-confirm { padding-bottom: 200px; }
+
+/* 8. Coloured room cards with "updating" (IKEA Home smart) */
+.opt-rooms .home { gap: 10px; }
+.opt-rooms .iot { text-align: left; border: 0; border-radius: 16px; padding: 12px 12px 10px; background: color-mix(in srgb, var(--rc) 28%, #1d1712); min-height: 96px; display: flex; flex-direction: column; justify-content: space-between; }
+.opt-rooms .iot.on { background: var(--rc); color: #1d1208; }
+.opt-rooms .iot.on .iot-state { color: #2a1a0a; font-weight: 600; }
+.opt-rooms .iot-icon { font-size: 22px; width: 38px; height: 38px; display: grid; place-items: center; border-radius: 50%; background: rgba(255,255,255,.12); }
+.opt-rooms .iot.on .iot-icon { background: #fff; }
+.opt-rooms .iot-name { font-weight: 700; }
+#iotHallLight { --rc: #e9b23f; } #iotBedLight { --rc: #e08a5a; } #iotFan { --rc: #7fb7c9; } #iotAc { --rc: #8fb3e6; } #iotDoor { --rc: #9fc58a; } #iotVol { --rc: #c3a2e0; }
+.opt-rooms .iot.updating .iot-state { font-size: 0; }
+.opt-rooms .iot.updating .iot-state::after { content: "बदल रहा है…"; font-size: 14px; }
+
+/* 9. "Living room · Connected" (Roku) */
+.tv-connected { color: var(--good); margin-left: 6px; }
+.tv-connected i { display: inline-block; width: 8px; height: 8px; border-radius: 50%; background: var(--good); margin-right: 2px; vertical-align: middle; }
+
+/* 10. "Try saying" card (Meta AI quick controls) */
+.tv-guide { margin-top: 1.4cqw; background: rgba(242,163,58,.12); border: .15cqw solid rgba(242,163,58,.45); border-radius: 1cqw; padding: 1.2cqw 1.6cqw; }
+.tv-guide .tg-title { font-size: 1.8cqw; font-weight: 700; color: var(--accent); margin-bottom: .6cqw; }
+.tv-guide .tg-list { display: grid; grid-template-columns: repeat(3, 1fr); gap: .6cqw 1.6cqw; font-size: 1.7cqw; }
+.ph-guide { position: absolute; left: 14px; right: 14px; bottom: 20px; background: rgba(0,0,0,.4); border: 1px solid rgba(242,163,58,.45); border-radius: 18px; padding: 10px 14px; }
+.ph-guide .tg-title { font-size: 15px; font-weight: 700; color: var(--accent); }
+.ph-guide .tg-list { display: grid; gap: 2px; font-size: 16px; }
+
+/* 11. Big picture tiles for choices (Finch) */
+.opt-tiles .choice-card { position: relative; flex-direction: column; justify-content: center; text-align: center; gap: .6cqw; padding: 2cqw 1.6cqw; border-radius: 2cqw; background: #fff8ee; color: #2a1d14; }
+.opt-tiles .choice-card .ico { font-size: 5.4cqw; line-height: 1; }
+.opt-tiles .choice-card .num { position: absolute; top: 1cqw; left: 1cqw; width: 1.5em; height: 1.5em; font-size: .8em; }
+.opt-tiles .choice-card .sub { color: #7a6a5c; }
+.opt-tiles #phChoices .choice-grid { grid-template-columns: 1fr 1fr; }
+.opt-tiles #phChoices .choice-card { padding: 16px 8px 12px; font-size: 17px; border-radius: 18px; }
+.opt-tiles #phChoices .choice-card .ico { font-size: 40px; }
+.opt-tiles #phChoices .choice-card .num { top: 8px; left: 8px; font-size: 14px; }
+
+/* support from family page (Lloyds): bigger captions */
+.big-captions .tv-naatu .caption { font-size: 4.4cqw; }
+.big-captions .ph-naatu .caption { font-size: 30px; }
+/* option fixes: keep layers from colliding */
+.choosing .big-heard { display: none !important; }
+.tv-naatu .cc-btn { top: auto; bottom: 1.4cqw; right: 21cqw; }
+.tv-naatu .big-heard { top: 5cqw; }
+.opt-guide .tv-naatu::before, .opt-warmword .tv-naatu::before, .opt-dots .tv-naatu::before, .opt-followhint .tv-naatu::before {
+  content: ""; position: absolute; left: 0; right: 0; bottom: 0; height: 52%; pointer-events: none;
+  background: linear-gradient(0deg, rgba(12,9,6,.92) 30%, rgba(12,9,6,.6) 70%, transparent); }

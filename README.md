@@ -48,6 +48,8 @@ No API keys, no `.env` file, no backend. `.env.example` lists the only setting, 
 
 You can also wake Naatu with the TV remote's 🎙️ (or **spacebar**) or the phone's side button (or **P**).
 
+**Design options:** the 🎨 button (top right) switches on optional UI patterns taken from real apps on Mobbin (Google, Alexa, IKEA Home smart, Meta AI and others). All are off by default. `?opts=all` or `?opts=glow,dots` turns on a set from the URL.
+
 **No microphone, or a browser other than Chrome?** Press **D** to open the testing panel and type phrases. It's for judges and developers only. The grandparent never types.
 
 ## How it works
@@ -77,6 +79,7 @@ web/tv.html      full-screen TV mode (web/app.js)
 web/intents.js   intent engine (Hindi, Marathi, English, mixed)
 web/data.js      default family data, browser storage, demo memory
 web/family.html  family page
+web/options.js   design options panel (optional UI patterns, off by default)
 tests/           node tests/intents.test.js  (42 phrases)
 Dockerfile, docker-compose.yml, nginx.conf
 ```
